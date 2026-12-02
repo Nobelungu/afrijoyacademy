@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Interactive demo of AfriJoy Academy, Afrihost's Support learning platform: the new home page, Back-To-Joy films, Tier 1 lessons and Practice Arena games.">
+<meta property="og:title" content="AfriJoy Academy">
+<meta property="og:description" content="Interactive demo of AfriJoy Academy, Afrihost's Support learning platform: the new home page, Back-To-Joy films, Tier 1 lessons and Practice Arena games.">
+<meta property="og:image" content="thumb.png">
+<title>AfriJoy Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9; --card:#ffffff; --ink:#14181f; --muted:#5b6473; --line:#e3e6eb; --brand:#df1449; --brand-soft:#fde8ee; --good:#1a7f4b; --good-soft:#e4f4ea; --bad:#b42318; --bad-soft:#fdeceb; --warn:#9a6700; --warn-soft:#fff4d6; --thread:#ece5dd; --msgc:#fff; --msgc-ink:#111; --msga:#d9fdd3; --msga-ink:#111; --radius:12px;}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#0f1216; --card:#171b21; --ink:#e8ebef; --muted:#9aa3b0; --line:#2a3039; --brand:#ff6b8b; --brand-soft:#3a1520; --good:#4cc38a; --good-soft:#12291d; --bad:#ff7b6e; --bad-soft:#341815; --warn:#e3b341; --warn-soft:#2e2510; --thread:#0d1418; --msgc:#202c33; --msgc-ink:#e9edef; --msga:#005c4b; --msga-ink:#e9edef;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1216; --card:#171b21; --ink:#e8ebef; --muted:#9aa3b0; --line:#2a3039; --brand:#ff6b8b; --brand-soft:#3a1520; --good:#4cc38a; --good-soft:#12291d; --bad:#ff7b6e; --bad-soft:#341815; --warn:#e3b341; --warn-soft:#2e2510; --thread:#0d1418; --msgc:#202c33; --msgc-ink:#e9edef; --msga:#005c4b; --msga-ink:#e9edef;}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);padding:0}
+.logo .mark{width:28px;height:28px;border-radius:8px;background:#df1449;color:#fff;display:grid;place-items:center;font-size:14px}
+.spacer{flex:1}
+.xp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.xp b{color:var(--ink)}
+.xpbar{width:120px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--brand);transition:width .4s}
+main{max-width:1040px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.3px}
+h2{font-size:18px;margin:28px 0 12px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.path{display:flex;flex-direction:column;gap:10px;text-align:left;color:var(--ink)}
+.path.active{border:2px solid var(--brand)}
+.path.locked{opacity:.6;cursor:not-allowed}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--brand-soft);color:var(--brand)}
+.tag.grey{background:var(--line);color:var(--muted)}
+.tag.good{background:var(--good-soft);color:var(--good)}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--good)}
+.small{font-size:13px;color:var(--muted)}
+.module{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;color:var(--ink)}
+.module:hover{border-color:var(--brand)}
+.icon{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--brand-soft);color:var(--brand)}
+.icon.p{background:var(--warn-soft);color:var(--warn)}
+.icon.done{background:var(--good-soft);color:var(--good)}
+.module h3{margin:0 0 2px;font-size:15px}
+.back{background:none;border:0;color:var(--brand);padding:0;margin-bottom:12px;font-weight:600}
+.lesson{max-width:720px}
+.steps{display:flex;gap:6px;margin:14px 0 18px}
+.steps span{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps span.on{background:var(--brand)}
+.lesson .card h2{margin-top:0}
+.tip{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);font-size:14px}
+.tip b{color:var(--brand)}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.say div{padding:10px 12px;border-radius:10px;font-size:14px}
+.say .no{background:var(--bad-soft)}
+.say .yes{background:var(--good-soft)}
+.say b{display:block;font-size:12px;margin-bottom:2px}
+.acr{display:grid;gap:8px;margin-top:10px}
+.acr div{display:flex;gap:12px;align-items:baseline}
+.acr strong{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--brand);color:#fff}
+.nav{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:600;background:var(--brand);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.feedback{margin-top:10px;padding:12px 14px;border-radius:10px;font-size:14px}
+.feedback.ok{background:var(--good-soft)}
+.feedback.no{background:var(--bad-soft)}
+.client{padding:14px;border-radius:12px;background:var(--warn-soft);margin:10px 0;font-size:15px}
+.client b{display:block;font-size:12px;color:var(--warn);margin-bottom:4px}
+.score{font-size:40px;font-weight:700;margin:6px 0}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:30px;border:1px solid var(--line);font-size:13px;background:var(--card)}
+.badge.off{opacity:.45}
+.badge .dot{width:22px;height:22px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:11px;color:#fff}
+.badge.on .dot{background:var(--good)}
+.note{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:12px;padding:0}
+ul.clean{margin:8px 0 0;padding-left:18px}
+ul.clean li{margin:4px 0}
+/* ---- Arena ---- */
+.game{display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--ink)}
+.game:hover{border-color:var(--brand)}
+.game .gi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--brand-soft)}
+.phone{max-width:420px;margin:0 auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.phone .top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0b7a5f;color:#fff}
+.phone .av{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:700;font-size:13px}
+.phone .top small{display:block;opacity:.8;font-size:11px}
+.thread{min-height:360px;max-height:460px;overflow-y:auto;padding:14px;background:var(--thread);display:flex;flex-direction:column;gap:8px}
+
+.msg{max-width:82%;padding:8px 11px;border-radius:10px;font-size:14px;line-height:1.4;animation:pop .28s ease-out both;position:relative}
+.msg.c{align-self:flex-start;background:var(--msgc);color:var(--msgc-ink)}
+.msg.a{align-self:flex-end;background:var(--msga);color:var(--msga-ink)}
+
+.msg .who{display:block;font-size:11px;font-weight:600;opacity:.6;margin-bottom:2px}
+.msg.tagged{outline:2px solid transparent}
+.msg.g{outline-color:var(--good)} .msg.b{outline-color:var(--bad)} .msg.m{outline-color:var(--warn)}
+.msg .ann{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.2);font-size:12px;font-weight:500}
+.msg.g .ann{color:var(--good)} .msg.b .ann{color:var(--bad)} .msg.m .ann{color:var(--warn)}
+.typing{align-self:flex-start;background:var(--msgc);border-radius:10px;padding:10px 12px;display:flex;gap:4px}
+.typing.a{align-self:flex-end;background:var(--msga)}
+
+.typing i{width:7px;height:7px;border-radius:50%;background:#888;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.controls{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.rate{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.rate button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 18px;font-weight:600}
+.rate .rg{border-color:var(--good)} .rate .rm{border-color:var(--warn)} .rate .rb{border-color:var(--bad)}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.g{background:var(--good-soft);color:var(--good)} .pill.m{background:var(--warn-soft);color:var(--warn)} .pill.b{background:var(--bad-soft);color:var(--bad)}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.meter .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
+.meter .track{height:12px;border-radius:12px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;border-radius:12px;transition:width .6s ease, background .6s}
+.delta{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;animation:pop .3s both}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)}
+.event{padding:12px 14px;border-radius:10px;background:var(--brand-soft);margin:10px 0;font-size:14px}
+.stars{font-size:34px;letter-spacing:4px;color:var(--warn)}
+.phrase{font-size:22px;font-weight:600;text-align:center;padding:30px 16px;min-height:120px;display:grid;place-items:center;animation:pop .3s both}
+.timer{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--brand);width:100%}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.big2 button{padding:18px;border-radius:14px;border:0;font-weight:700;font-size:16px;color:#fff}
+.big2 .sayb{background:var(--good)} .big2 .dont{background:var(--bad)}
+.hud{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.hud b{color:var(--ink)}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* ---- Joy ---- */
+.joyhero{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:26px}
+.mantra{border-radius:var(--radius);padding:22px;color:#fff;background:linear-gradient(134deg,#df1449 30%,#c41240 70%);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.mantra .mt{font-size:28px;font-weight:700;letter-spacing:-.4px;line-height:1.15}
+.joke{display:flex;flex-direction:column;gap:10px}
+.joke .setup{font-size:16px;font-weight:600}
+.joke .punch{font-size:16px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);animation:pop .35s both}
+.groan{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.groan button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 10px;font-size:13px;color:var(--ink)}
+.groan button.on{background:var(--warn-soft);border-color:var(--warn)}
+.rowh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.jarrow{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.jar{position:relative;width:46px;height:60px;border:2px solid var(--line);border-top-width:6px;border-radius:6px 6px 14px 14px;overflow:hidden}
+.jarfill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ff8fa8,#df1449);transition:height .7s cubic-bezier(.2,1.4,.4,1)}
+.jarlab{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink)}
+.field{display:block;width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0}
+.nom{padding:10px 12px;border-radius:10px;background:var(--bg);margin-top:8px;font-size:14px;animation:pop .3s both}
+.nom b{color:var(--brand)}
+.wall{height:230px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.wall .track{display:flex;flex-direction:column;gap:10px;animation:scrollup 40s linear infinite}
+.wall:hover .track{animation-play-state:paused}
+.wall .q{padding:10px 12px;border-radius:12px;background:var(--good-soft);font-size:14px}
+.wall .q small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+@keyframes scrollup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.burst{position:fixed;pointer-events:none;font-size:22px;animation:fly 1.1s ease-out forwards;z-index:50}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (max-width:760px){ .joyhero,.grid2{grid-template-columns:1fr} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+@media (max-width:560px){ .meters{grid-template-columns:1fr} .say{grid-template-columns:1fr} .xpbar{width:70px} h1{font-size:22px} }
+/* ---- AfriJoy Academy demo: new home page in Afrihost red ---- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header .bar{max-width:1120px;flex-wrap:wrap;gap:10px 18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topnav{display:flex;flex-wrap:wrap;gap:2px}
+.topnav button{border:0;background:none;color:var(--muted);font-weight:500;padding:9px 12px;border-radius:9px;min-height:40px}
+.topnav button:hover{color:var(--ink);background:var(--brand-soft)}
+.topnav button.on{color:var(--brand);background:var(--brand-soft);font-weight:600}
+main{max-width:1120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#app>section{margin-bottom:30px}
+.hero{display:flex;flex-wrap:wrap;border-radius:20px;overflow:hidden;background:#df1449;color:#fff}
+.htext{flex:999 1 26rem;min-width:0;padding:34px 38px;display:flex;flex-direction:column;gap:14px}
+.htop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.kicker{margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.xpchip{background:#fff;color:#9e0f35;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.htitle{margin:0;font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.6px;line-height:1.05;color:#fff}
+.hmantra{margin:0;font-size:clamp(19px,2.4vw,24px);font-weight:700}
+.cont{display:flex;flex-wrap:wrap;align-items:center;gap:16px;border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:18px 20px;background:rgba(110,10,37,.28)}
+.ctext{flex:1 1 15rem;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cl{color:#fff!important;opacity:.9}
+.cwhere{font-size:13px;font-weight:600;opacity:.9}
+.cname{font-size:19px;font-weight:700;line-height:1.25}
+.cbar{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;margin-top:6px}
+.cbar .hbar{flex:1}
+.cbtn{border:0;background:#fff;color:#c41240;font-weight:700;border-radius:13px;padding:13px 20px;min-height:44px;white-space:nowrap}
+.cbtn:hover{background:#fde8ee;color:#9e0f35}
+.hart{flex:1 1 14rem;min-width:0;min-height:220px;position:relative;background:#c41240}
+.hart svg{position:absolute;inset:0;width:100%;height:100%}
+.hbar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.hbar>span{display:block;height:100%;border-radius:inherit;background:var(--brand)}
+.hbar.light{height:10px;background:rgba(255,255,255,.25)}
+.hbar.light>span{background:#fff}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:18px;margin-top:24px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.tcard p{margin:0}
+.thead,.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.h2{font-size:24px;font-weight:800;margin:0 0 14px}
+.h3{font-size:19px;font-weight:800;margin:0}
+.link{border:0;background:none;color:var(--brand);font-weight:600;padding:0}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wx button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;min-height:44px}
+.wx button[aria-checked=true]{border:2px solid var(--brand);background:var(--brand-soft)}
+#wxnote{min-height:20px}
+.streak{display:flex;align-items:baseline;gap:10px}
+.sn{font-size:42px;font-weight:800;line-height:1;color:var(--brand)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.days li{display:flex;flex-direction:column;gap:5px;text-align:center;font-size:12px;color:var(--muted)}
+.days .td{color:var(--ink);font-weight:700}
+.dbox{height:32px;border-radius:9px;background:var(--line)}
+.days .on .dbox{background:var(--brand)}
+.pgrid,.ggrid{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.pgrid{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.pgrid.wide{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.ggrid{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.pcard{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);color:var(--ink);padding:0}
+button.pcard:hover,.gcard:hover{border-color:var(--brand);box-shadow:0 8px 20px rgba(110,10,37,.12)}
+.pimg{display:block;height:112px;background-size:cover;background-position:center;background-color:#c41240}
+.pbody{display:flex;flex:1;flex-direction:column;gap:8px;padding:18px}
+.pstat{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brand)}
+.fin .pstat{color:var(--good)}
+.pname{font-size:19px;font-weight:800;line-height:1.2}
+.psum{font-size:14px;color:var(--muted);line-height:1.5}
+.pprog{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:13px;font-weight:600}
+.pprog .hbar{flex:1}
+.pstart{margin-top:auto;align-self:flex-start;background:var(--brand);color:#fff;border-radius:11px;padding:9px 14px;font-size:14px;font-weight:700}
+.pcard.locked{justify-content:center;gap:8px;border-style:dashed;padding:18px;color:var(--muted)}
+.pcard.locked .pname{font-size:17px}
+.gcard{display:flex;gap:14px;align-items:flex-start;width:100%;height:100%;text-align:left;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card);color:var(--ink)}
+.gcard b{display:block;font-size:17px;margin-bottom:4px}
+.gcard .gi,.game .gi{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:22px}
+.cbanner{border-radius:18px;padding:30px 28px;color:#fff;background-size:cover;background-position:center;margin-bottom:8px}
+.cbanner h1{color:#fff;font-size:clamp(28px,4vw,38px);margin:10px 0 6px}
+.cbanner p{margin:0;max-width:44rem}
+.tag.light{background:#fff;color:#c41240}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--line);color:var(--muted)}
+.tabs .past{background:var(--good-soft);color:var(--good)}
+.tabs .on{background:var(--brand);color:#fff}
+video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}
+.act{background:var(--warn-soft);border-color:transparent}
+.phase{margin-top:18px;background:var(--good-soft);border-color:transparent}
+.opt.picked{border:2px solid var(--brand);background:var(--brand-soft)}
+.feedback.info{background:var(--brand-soft)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
+select.field{margin:0}
+.field.mok{border-color:var(--good);background:var(--good-soft)}
+.field.mno{border-color:var(--bad);background:var(--bad-soft)}
+.module:disabled{opacity:.55;cursor:not-allowed}
+@media (max-width:640px){.htext{padding:24px 20px}.mrow{grid-template-columns:1fr}.hart{min-height:160px}.tcard{padding:18px}}
+</style>
+</head>
+<body>
+
+<header><div class="bar">
+  <button class="logo" onclick="go('home')"><span class="mark">AJ</span>AfriJoy Academy</button>
+  <nav class="topnav" aria-label="Main"><button data-v="home" onclick="go('home')">Home</button><button data-v="courses" onclick="go('courses')">My courses</button><button data-v="arena" onclick="go('arena')">Practice Arena</button><button data-v="joy" onclick="go('joy')">Joy corner</button></nav>
+  <span class="spacer"></span>
+  <div class="xp"><span>Level <b id="lvl">1</b></span><div class="xpbar"><i id="xpfill"></i></div><span><b id="xpn">0</b> XP</span></div>
+</div></header>
+<main id="app"></main>
+<script>
+/* ---------------- CONTENT ---------------- */
+const MODULES = [
+{ id:'s1', code:'S1', kind:'s', title:'Emotional intelligence on the line',
+  blurb:'Notice emotions (theirs and yours) and respond, not react.', mins:12,
+  cards:[
+    {h:'Why EQ matters in Support', body:'<p>Clients rarely call when things are going well. By the time they reach you, the internet has been down, the kids are complaining, or a client meeting was missed. The <b>feeling</b> arrives before the fault description.</p><p>Emotional intelligence has four parts:</p><ul class="clean"><li><b>Self-awareness</b> – noticing your own reaction</li><li><b>Self-control</b> – choosing your response</li><li><b>Empathy</b> – understanding what the client feels</li><li><b>Relationship</b> – using that to solve the problem together</li></ul>', tip:'You can\'t fix the router until you\'ve "fixed" the conversation.'},
+    {h:'Name the emotion', body:'<p>Saying the feeling out loud calms people down. It shows you heard them, not just their account number.</p>', say:{no:'"Okay. What\'s your account number?"', yes:'"That sounds really frustrating, especially working from home. Let\'s get you back online."'}, tip:'Name it, then move to action. Don\'t over-dramatise ("I\'m SO sorry, that\'s TERRIBLE").'},
+    {h:'Catch your own trigger', body:'<p>A raised voice can make you defensive or rushed. Before you reply:</p><ul class="clean"><li>Take one slow breath while they finish</li><li>Remind yourself: <i>"They\'re angry at the situation, not at me."</i></li><li>Lower your pace and volume slightly – people tend to match it</li></ul>', tip:'After a hard call, take 30 seconds to reset before the next one. Tell your lead if a call shook you.'}
+  ],
+  quiz:[
+    {q:'A client opens with: "This is the third time I\'m calling! Nobody at Afrihost cares." What\'s the best first response?', o:['"Can I have your account number please?"','"I understand you\'re frustrated, but I wasn\'t on the previous calls."','"Three calls is far too many. I\'m sorry. Let me look at what\'s happened so far and own this from here."','"Please calm down so I can help you."'], a:2, e:'It names the frustration, apologises once, and takes ownership. Option B deflects; D usually makes people angrier.'},
+    {q:'Which is an example of self-control?', o:['Explaining it\'s not your fault','Pausing and slowing your voice when a client shouts','Putting the client on hold until they calm down','Matching the client\'s energy so they feel heard'], a:1, e:'Self-control is choosing your response. Slowing down helps calm the call.'},
+    {q:'Empathy on a support call means…', o:['Agreeing that Afrihost is terrible','Understanding and acknowledging how the client feels, then helping','Giving the client whatever they ask for','Sharing a similar story from your own life at length'], a:1, e:'Empathy is understanding and acknowledging, then moving to a solution. It is not agreeing with every claim or overpromising.'}
+  ]},
+{ id:'s3', code:'S3', kind:'s', title:'Telling the truth kindly',
+  blurb:'Give honest answers, including bad news, without losing the client.', mins:15,
+  cards:[
+    {h:'Honesty builds loyalty', body:'<p>A client who is told <i>"probably tomorrow"</i> and waits three days feels lied to, even if you meant well. A client told <i>"I don\'t have a date yet, I\'ll update you by Thursday"</i> feels respected.</p><p>AfriJoy Academy\'s honesty rules:</p><ol class="clean"><li>Never promise what you can\'t control.</li><li>If you don\'t know, say "Let me find out".</li><li>Own our mistakes: apologise once, then fix.</li><li>Explain costs and terms before the client agrees.</li><li>Follow up when you said you would, even with no news.</li></ol>'},
+    {h:'The CLEAR model', body:'<p>Use CLEAR whenever the news isn\'t what the client wants to hear.</p><div class="acr"><div><strong>C</strong><span><b>Clarify</b> the facts first – check the status page, the ticket, the FNO update.</span></div><div><strong>L</strong><span><b>Level</b> with the client – say it plainly, early.</span></div><div><strong>E</strong><span><b>Explain</b> why, in simple words.</span></div><div><strong>A</strong><span><b>Agree</b> next steps and a time for the next update.</span></div><div><strong>R</strong><span><b>Report back</b> when you promised.</span></div></div>'},
+    {h:'Say it plainly', body:'<p>Vague language feels like hiding something.</p>', say:{no:'"It should be sorted soon, these things usually don\'t take long."', yes:'"The fibre provider hasn\'t given us a repair date yet. I\'ve escalated it, and I\'ll update you by 2pm tomorrow whether or not there\'s news."'}, tip:'Don\'t blame other teams or the FNO. "We" are responsible to the client.'}
+  ],
+  quiz:[
+    {q:'A client asks when their fibre installation will happen. The FNO has not scheduled it yet. What do you say?', o:['"Probably within a week."','"I don\'t have a date yet because the network provider hasn\'t scheduled it. I\'ll follow up with them and update you by Friday."','"It\'s the FNO\'s problem, you\'ll need to contact them."','"Installations usually take 3 days, so you should be fine."'], a:1, e:'It is honest, explains why, and commits to a specific update. Never guess dates or push the client to the FNO.'},
+    {q:'In CLEAR, what does the "A" stand for?', o:['Apologise','Agree next steps','Assess the line','Avoid blame'], a:1, e:'Agree next steps, including when the client will hear from you next.'},
+    {q:'You realise you gave a client wrong information yesterday. What now?', o:['Say nothing unless they notice','Call them, admit the mistake, correct it and explain what happens next','Add a note to the ticket only','Ask a colleague to call so it looks like a new update'], a:1, e:'Own it proactively. Correcting a mistake openly builds more trust than never making one.'},
+    {q:'Which phrase best explains a cancellation notice period honestly?', o:['"You can cancel any time."','"Don\'t worry about the details."','"Cancellation takes effect after the notice period in your terms, so you\'ll be billed until then. Shall I confirm the exact date?"','"Billing will sort it out."'], a:2, e:'Explain costs and terms before the client agrees, so nothing surprises them later.'}
+  ],
+  roleplay:{
+    title:'Role-play: the outage nobody can date',
+    start:'r1',
+    nodes:{
+      r1:{client:'"My fibre has been off since yesterday. When will it be fixed? I need a time!"', opts:[
+        {t:'"It should be back by tonight."', to:'r1bad', pts:0},
+        {t:'"I\'m sorry, I know how disruptive that is. Let me check the network status and your line now."', to:'r2', pts:2}]},
+      r1bad:{fb:'You guessed a time you can\'t control. If it isn\'t fixed tonight, the client will feel lied to.', next:'r1'},
+      r2:{client:'(The status page shows an FNO fault in the area. No ETA.) "So? When?"', opts:[
+        {t:'"There\'s a fault on the fibre provider\'s network in your area. They haven\'t given an ETA yet. I\'ve linked your line to the fault, and I\'ll update you by 10am tomorrow."', to:'r3', pts:2},
+        {t:'"It\'s Vumatel\'s fault, not ours. You\'ll have to wait."', to:'r2bad', pts:0}]},
+      r2bad:{fb:'Blaming the FNO sounds like we don\'t care. The client chose Afrihost, so we own the update.', next:'r2'},
+      r3:{client:'"That\'s not good enough. I work from home."', opts:[
+        {t:'"I understand. While we wait, would it help if I checked whether your package includes LTE backup or a data top-up option?"', to:'end', pts:2},
+        {t:'"There\'s nothing else I can do."', to:'r3bad', pts:0}]},
+      r3bad:{fb:'Even if you can\'t fix the outage, look for something useful you <i>can</i> offer, and stay with the client.', next:'r3'},
+      end:{done:true}
+    }}},
+{ id:'s4', code:'S4', kind:'s', title:'Service recovery with HEARD',
+  blurb:'Turn an angry client into a loyal one with five steps.', mins:12,
+  cards:[
+    {h:'Not our fault, but our problem', body:'<p>Disney\'s service-recovery model, <b>HEARD</b>, is used worldwide because it\'s simple to remember mid-call.</p><div class="acr"><div><strong>H</strong><span><b>Hear</b> – let them tell the whole story without interrupting.</span></div><div><strong>E</strong><span><b>Empathise</b> – acknowledge how it affected them.</span></div><div><strong>A</strong><span><b>Apologise</b> – once, sincerely, for the experience.</span></div><div><strong>R</strong><span><b>Resolve</b> – fix it, or agree a clear plan.</span></div><div><strong>D</strong><span><b>Diagnose</b> – afterwards, find why it happened so it doesn\'t repeat.</span></div></div>'},
+    {h:'When to escalate', body:'<ul class="clean"><li>The fix needs access or skills Tier 1 doesn\'t have</li><li>You\'ve followed the troubleshooting guide and it still fails</li><li>The client asks for a supervisor after you\'ve tried HEARD</li><li>A billing credit is above your approval limit</li></ul>', tip:'Escalate with a complete ticket note: what the client said, what you checked, results, and what you promised. The next person should never re-ask.'},
+    {h:'Abusive calls', body:'<p>Frustration is normal. Abuse (insults, threats) is not. Give one calm warning; if it continues, explain you\'ll end the call, offer another channel, and log it. Tell your lead afterwards.</p>', say:{no:'(hang up without warning)', yes:'"I want to help, but I can\'t continue if the language stays like this. If it does, I\'ll end the call and you\'re welcome to reach us again on WhatsApp."'}}
+  ],
+  quiz:[
+    {q:'What is the "D" in HEARD for?', o:['Deliver a discount','Diagnose why it happened, so it doesn\'t repeat','Document the call','De-escalate'], a:1, e:'Diagnose happens after the call: find the root cause and feed it back.'},
+    {q:'A client interrupts you angrily mid-explanation. Using HEARD, you should…', o:['Talk over them to finish your point','Stop, let them finish, then acknowledge what they said','Put them on hold','Ask them to email instead'], a:1, e:'Hear comes first. People can\'t listen until they feel heard.'},
+    {q:'A good escalation note includes…', o:['"Client angry, please call"','The client\'s issue, what you checked, results, and what you promised','Only the account number','Your opinion of the client'], a:1, e:'The next agent should be able to act without asking the client to repeat anything.'}
+  ]},
+{ id:'s6', code:'S6', kind:'s', title:'Time and queue management',
+  blurb:'Work the queue without rushing clients or getting stuck.', mins:10,
+  cards:[
+    {h:'Triage by impact and urgency', body:'<p>Before you start a ticket, ask two questions: <b>how many people are affected?</b> and <b>how soon does it hurt?</b></p><ul class="clean"><li><b>High impact + urgent:</b> area outage, business client down → now</li><li><b>Low impact + urgent:</b> one home user offline → next</li><li><b>High impact + not urgent:</b> recurring issue for many → schedule and escalate</li><li><b>Low + not urgent:</b> general questions → batch</li></ul>'},
+    {h:'Timebox your troubleshooting', body:'<p>Set yourself a limit (for example 10 minutes) for a first-line fix. If you hit it, escalate with full notes rather than keep the client waiting.</p>', tip:'Struggling quietly costs the client time. Escalating early, with a good note, is a skill, not a failure.'},
+    {h:'After-call work', body:'<ul class="clean"><li>Write the ticket note while you\'re still on the call where possible</li><li>Use templates for common issues</li><li>Set reminders for every follow-up you promised – a promise without a reminder is a broken promise</li></ul>'}
+  ],
+  quiz:[
+    {q:'Which ticket should you pick up first?', o:['A client asking about a router colour','A business client whose whole office is offline','A password reset request from yesterday','A question about next month\'s deals'], a:1, e:'High impact and urgent goes first.'},
+    {q:'You\'ve spent 15 minutes on a first-line fix and it still fails. Best move?', o:['Keep trying, you\'re close','Tell the client to try again tomorrow','Escalate with a complete note and tell the client what happens next','Close the ticket'], a:2, e:'Timebox, then escalate with full notes and an honest next step.'},
+    {q:'Why set a reminder for every promised follow-up?', o:['It\'s required for KPIs only','Because a promise without a reminder is easily broken','So the lead can track you','It isn\'t needed'], a:1, e:'Following up when you said you would is one of our honesty rules.'}
+  ]},
+{ id:'p1', code:'P1', kind:'p', title:'Fibre: first-line support',
+  blurb:'Explain the FNO/ISP split, read the lights, and fix the common faults.', mins:15,
+  cards:[
+    {h:'Who does what', body:'<p>Fibre to a home involves two companies:</p><ul class="clean"><li><b>FNO (fibre network operator)</b>, e.g. Vumatel or Openserve: owns the physical fibre and the ONT box on the wall, does installs and line repairs.</li><li><b>ISP (Afrihost)</b>: provides the internet service, account, billing and support. We log faults with the FNO for the client.</li></ul>', tip:'The client is our client. We manage the FNO for them – never send them to the FNO themselves.'},
+    {h:'Read the ONT lights', body:'<ul class="clean"><li><b>Power</b> off → check the plug, adapter and wall socket</li><li><b>PON</b> solid → the line is connected to the network</li><li><b>LOS</b> red / flashing → no light signal on the fibre: likely a line fault, logged with the FNO</li><li><b>LAN</b> off → check the cable between ONT and router</li></ul>', tip:'Light names and colours differ by ONT model. Use the FNO-specific guide in the knowledge base.'},
+    {h:'First-line checklist', body:'<ol class="clean"><li>Check the network status page for known faults in the area</li><li>Check account status (active, paid, correct package)</li><li>Ask about the ONT lights</li><li>Power-cycle: ONT first, wait 2 minutes, then router</li><li>Test with a cable to rule out Wi-Fi</li><li>Still down? Log with the FNO, link the ticket, set the client\'s next update time</li></ol>'}
+  ],
+  quiz:[
+    {q:'The client\'s ONT shows a red LOS light. What does it most likely mean?', o:['Wi-Fi password is wrong','No optical signal: likely a line fault for the FNO','The account is suspended','The router needs a firmware update'], a:1, e:'LOS (loss of signal) points to a physical line problem. Check for known area faults, then log with the FNO.'},
+    {q:'Who owns the ONT box on the wall?', o:['Afrihost','The client','The fibre network operator (FNO)','The router manufacturer'], a:2, e:'The FNO owns and maintains the ONT and the physical fibre.'},
+    {q:'What should you check first when a fibre client reports no internet?', o:['Their router\'s Wi-Fi channel','The network status page for known faults','Their browser cache','Their email settings'], a:1, e:'A quick status-page check can save a long troubleshooting call.'},
+    {q:'What\'s the correct power-cycle order?', o:['Router first, then ONT immediately','ONT first, wait about 2 minutes, then router','Only the router','Unplug the fibre cable from the ONT'], a:1, e:'The ONT needs to re-establish its connection before the router reconnects. Never unplug the fibre cable itself.'}
+  ]},
+{ id:'p2', code:'P2', kind:'p', title:'Wireless (LTE / 5G): first-line support',
+  blurb:'Coverage, data, placement and the common fixes.', mins:12,
+  cards:[
+    {h:'How wireless differs from fibre', body:'<p>LTE and 5G use mobile towers. Speed depends on signal strength, how busy the tower is, and where the router sits. Speeds vary through the day – set honest expectations at sale and support.</p>'},
+    {h:'First-line checklist', body:'<ol class="clean"><li>Check the account: active, data remaining, correct package</li><li>Check the network status page</li><li>Check the coverage map for the client\'s address</li><li>Router placement: near a window, high up, away from thick walls and metal</li><li>Restart the router; check the SIM is seated properly</li><li>Still poor? Collect signal readings and escalate to Tier 2</li></ol>', tip:'"No internet" on LTE is often simply "no data left". Check this first.'},
+    {h:'Fair use and honesty', body:'<p>Explain fair-use or throttling policies clearly and early. Clients who understand the rules are far less likely to feel cheated.</p>'}
+  ],
+  quiz:[
+    {q:'An LTE client says the internet stopped this afternoon. What\'s the most common quick check?', o:['Replace the router','Check whether they have data remaining','Change the DNS servers','Log a fibre fault'], a:1, e:'Running out of data is the most common cause. Check the account first.'},
+    {q:'Best place for an LTE router?', o:['In a cupboard to keep it tidy','Near a window, higher up, away from thick walls','Next to the microwave','On the floor behind the TV'], a:1, e:'Signal improves with fewer obstructions and more height.'},
+    {q:'Signal is weak after all first-line steps. Next step?', o:['Tell the client nothing can be done','Collect signal readings and escalate to Tier 2 with full notes','Cancel the service','Ask them to move house'], a:1, e:'Tier 2 can analyse signal readings and look at tower or device issues.'}
+  ]}
+];
+
+const PATHS = [
+  {id:'t1', title:'Tier 1 Agent', desc:'Frontline phone, WhatsApp and email. People skills plus first-line product support.', status:'active'},
+  {id:'t2', title:'Tier 2/3 Technician', desc:'FTTH and PON, DNS and hosting, email deliverability, VoIP, network diagnostics.', status:'Phase 2'},
+  {id:'tl', title:'Team Lead', desc:'Coaching, QA calibration, wellbeing and escalated complaints.', status:'Phase 3'}
+];
+
+/* ---------------- STATE ---------------- */
+const KEY='afrijoy-demo-v1';
+let state={xp:0, done:{}, best:{}};
+try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.done) state=s; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} renderXP(); }
+function level(){ return Math.floor(state.xp/100)+1; }
+function renderXP(){
+  document.getElementById('xpn').textContent=state.xp;
+  document.getElementById('lvl').textContent=level();
+  document.getElementById('xpfill').style.width=(state.xp%100)+'%';
+}
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- ROUTING ---------------- */
+function go(view, arg){ window.scrollTo(0,0);
+  if(view==='home') return home();
+  if(view==='path') return path();
+  if(view==='lesson') return lesson(arg,0);
+}
+
+/* ---------------- VIEWS ---------------- */
+
+function path(){
+  const groups=[['s','People skills'],['p','Product knowledge']];
+  app.innerHTML=`<button class="back" onclick="go('home')">← Home</button>
+    <h1>Tier 1 Agent</h1><p class="sub">Each module: short lesson cards, a quiz (80% to pass) and, for some, a role-play. Pass all six to earn Tier 1 Certified.</p>
+    ${groups.map(([k,label])=>`<h2>${label}</h2><div class="grid">${MODULES.filter(m=>m.kind===k).map(m=>`
+      <button class="card module" onclick="go('lesson','${m.id}')">
+        <span class="icon ${state.done[m.id]?'done':m.kind}">${state.done[m.id]?'✓':m.code}</span>
+        <span><h3>${esc(m.title)}</h3><span class="small">${esc(m.blurb)}</span><br>
+        <span class="small">${m.mins} min${m.roleplay?' · includes role-play':''}${state.best[m.id]!=null?` · best ${state.best[m.id]}%`:''}</span></span>
+      </button>`).join('')}</div>`).join('')}`;
+}
+
+function lesson(id, i){
+  const m=MODULES.find(x=>x.id===id), n=m.cards.length, c=m.cards[i];
+  app.innerHTML=`<div class="lesson"><button class="back" onclick="go('path')">← Tier 1 Agent</button>
+    <span class="tag">${m.code}</span><h1 style="margin-top:6px">${esc(m.title)}</h1>
+    <div class="steps">${m.cards.map((_,k)=>`<span class="${k<=i?'on':''}"></span>`).join('')}<span></span></div>
+    <div class="card"><h2>${c.h}</h2>${c.body||''}
+      ${c.say?`<div class="say"><div class="no"><b>Avoid</b>${c.say.no}</div><div class="yes"><b>Try</b>${c.say.yes}</div></div>`:''}
+      ${c.tip?`<div class="tip"><b>Tip:</b> ${c.tip}</div>`:''}
+    </div>
+    <div class="nav"><button class="btn ghost" ${i===0?'disabled':''} onclick="lesson('${id}',${i-1})">Back</button>
+      <button class="btn" onclick="${i<n-1?`lesson('${id}',${i+1})`:`quiz('${id}',0,0)`}">${i<n-1?'Next':'Start quiz'}</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+function quiz(id, qi, score){
+  const m=MODULES.find(x=>x.id===id), q=m.quiz[qi];
+  app.innerHTML=`<div class="lesson"><button class="back" onclick="go('path')">← Tier 1 Agent</button>
+    <span class="tag">${m.code} quiz · ${qi+1} of ${m.quiz.length}</span>
+    <div class="card" style="margin-top:12px"><h2 style="margin-top:0">${esc(q.q)}</h2>
+      <div id="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+      <div id="fb"></div></div>
+    <div class="nav"><span></span><button class="btn" id="nx" disabled>Next</button></div></div>`;
+  let s=score;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k, ok=k===q.a; if(ok) s++;
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(+x.dataset.k===q.a) x.classList.add('right');});
+    if(!ok) b.classList.add('wrong');
+    document.getElementById('fb').innerHTML=`<div class="feedback ${ok?'ok':'no'}"><b>${ok?'Correct.':'Not quite.'}</b> ${esc(q.e)}</div>`;
+    const nx=document.getElementById('nx'); nx.disabled=false;
+    nx.textContent=qi<m.quiz.length-1?'Next':(m.roleplay?'Continue to role-play':'See result');
+    nx.onclick=()=> qi<m.quiz.length-1? quiz(id,qi+1,s) : (m.roleplay? roleplay(id,m.roleplay.start,s,0) : result(id,s,null));
+  });
+}
+
+function roleplay(id, nodeId, qscore, rp){
+  const m=MODULES.find(x=>x.id===id), R=m.roleplay, node=R.nodes[nodeId];
+  if(node.done) return result(id,qscore,rp);
+  if(node.fb){
+    app.innerHTML=`<div class="lesson"><span class="tag">Role-play</span><h1 style="margin-top:6px">${esc(R.title)}</h1>
+      <div class="card"><div class="feedback no"><b>Try again.</b> ${node.fb}</div></div>
+      <div class="nav"><span></span><button class="btn" onclick="roleplay('${id}','${node.next}',${qscore},${rp})">Retry this moment</button></div></div>`;
+    return;
+  }
+  app.innerHTML=`<div class="lesson"><span class="tag">Role-play</span><h1 style="margin-top:6px">${esc(R.title)}</h1>
+    <div class="card"><div class="client"><b>CLIENT</b>${esc(node.client)}</div>
+      <p class="small">What do you say?</p>
+      ${node.opts.map((o,k)=>`<button class="opt" onclick="roleplay('${id}','${o.to}',${qscore},${rp+o.pts})">${esc(o.t)}</button>`).join('')}
+    </div></div>`;
+}
+
+function result(id, s, rp){
+  const m=MODULES.find(x=>x.id===id), pct=Math.round(s/m.quiz.length*100), pass=pct>=80;
+  const first=!state.done[id];
+  if(pass){ if(first) state.xp+=50+(m.roleplay?25:0); state.done[id]=true; }
+  else state.xp+=10;
+  state.best[id]=Math.max(state.best[id]||0,pct); save();
+  const all=MODULES.every(x=>state.done[x.id]);
+  app.innerHTML=`<div class="lesson"><button class="back" onclick="go('path')">← Tier 1 Agent</button>
+    <div class="card" style="text-align:center">
+      <span class="tag ${pass?'good':'grey'}">${pass?'Passed':'Not yet'}</span>
+      <div class="score">${pct}%</div>
+      <p>${s} of ${m.quiz.length} correct${rp!=null?' · role-play completed':''}</p>
+      <p class="small">${pass?(first?`+${50+(m.roleplay?25:0)} XP and the ${m.code} badge.`:'Already earned. Nice refresher.'):'You need 80% to pass. +10 XP for practising. Review the cards and try again.'}</p>
+      ${all&&pass?'<p><b>All Tier 1 modules complete: you\'ve earned Tier 1 Certified.</b><br><span class="small">In production, this unlocks your QA-based sign-off with your team lead.</span></p>':''}
+    </div>
+    <div class="nav"><button class="btn ghost" onclick="lesson('${id}',0)">Review lesson</button><button class="btn" onclick="go('path')">Back to path</button></div></div>`;
+}
+
+/* =================================================================
+   JOY CORNER
+   ================================================================= */
+const JOKES = [
+  {s:'The router and the ONT got married.', p:'The reception was fantastic.'},
+  {s:'I\'d tell you a UDP joke…', p:'…but you might not get it.'},
+  {s:'I\'d tell you a TCP joke…', p:'…and I\'d keep telling it until you acknowledged it.'},
+  {s:'Knock knock.', p:'"Race condition." "Who\'s there?"'},
+  {s:'A SQL query walks into a bar, goes up to two tables and asks…', p:'"Mind if I join you?"'},
+  {s:'Why is the DNS server always so calm?', p:'It knows where everyone lives.'},
+  {s:'Why do fibre cables never get lost?', p:'They always follow the light.'},
+  {s:'I changed my password to "incorrect".', p:'Now when I forget it, the system reminds me: "Your password is incorrect."'},
+  {s:'There are 10 kinds of people in the world.', p:'Those who understand binary, and those who don\'t.'},
+  {s:'My Wi-Fi went down for five minutes, so I talked to my family.', p:'They seem like nice people.'},
+  {s:'Why do support agents make the best friends?', p:'They always follow up.'},
+  {s:'Debugging is like being the detective in a crime movie…', p:'…where you\'re also the murderer.'},
+  {s:'Why did the LTE router move to the windowsill?', p:'It was looking for better reception at work.'},
+  {s:'"Have you tried turning it off and on again?"', p:'The most successful sentence in IT history. Also a decent life philosophy.'},
+  {s:'Why did the password break up with the username?', p:'It needed more space. And a special character.'}
+];
+const GROANS=['😐','🙂','😂','🤣','🏆'];
+const dayIdx=Math.floor(Date.now()/864e5)%JOKES.length;
+let jk={i:dayIdx, shown:false};
+function renderJoke(){
+  const el=document.getElementById('jokeCard'); if(!el) return; const j=JOKES[jk.i];
+  const rated=(state.groans||{})[jk.i];
+  el.innerHTML=`<div class="rowh"><span class="tag">${jk.i===dayIdx?'Joke of the day':'Bonus joke'}</span><button class="reset" onclick="jk.i=(jk.i+1)%JOKES.length;jk.shown=false;renderJoke()">Another one →</button></div>
+    <div class="setup">${esc(j.s)}</div>
+    ${jk.shown?`<div class="punch">${esc(j.p)}</div>
+      <div class="groan"><span class="small">Groan-o-meter:</span>${GROANS.map((g,k)=>`<button class="${rated===k?'on':''}" onclick="rateJoke(${k},event)" title="${k+1} of 5">${g}</button>`).join('')}</div>`
+    :`<button class="btn ghost" onclick="jk.shown=true;renderJoke()">Reveal punchline</button>`}`;
+}
+function rateJoke(k,e){ state.groans=state.groans||{}; const first=state.groans[jk.i]==null; state.groans[jk.i]=k; if(first){state.xp+=2;} save(); renderJoke(); if(k>=3) burst(e.clientX,e.clientY,['😂','🎉','✨']); }
+
+const THANKS = [
+  {q:'You were so patient with me, even though I was grumpy. Thank you!', c:'Fibre client, Durban'},
+  {q:'Best support call I\'ve ever had. You made my day.', c:'LTE client, Polokwane'},
+  {q:'Thank you for calling back exactly when you said you would.', c:'Fibre client, Cape Town'},
+  {q:'You explained my bill so clearly. Finally I understand it!', c:'Hosting client, Pretoria'},
+  {q:'Legend! My site was back up in ten minutes.', c:'Hosting client, Gqeberha'},
+  {q:'I was ready to cancel. Now I\'m telling my friends to join.', c:'Fibre client, Johannesburg'},
+  {q:'Thank you for being honest about the outage. I appreciated the updates.', c:'Fibre client, Bloemfontein'},
+  {q:'You even remembered my name from last week. Lovely service.', c:'AirMobile client, East London'}
+];
+function renderWall(){
+  const w=document.getElementById('wall'); if(!w) return;
+  const items=THANKS.map(t=>`<div class="q">"${esc(t.q)}"<small>${esc(t.c)}</small></div>`).join('');
+  w.innerHTML=`<div class="track">${items}${items}</div>`;
+}
+
+const JAR_SIZE=10;
+const CATS=['Comeback Kid','Calm in the Storm','Follow-up Legend','Gratitude Giver','Groan of the Month'];
+function renderJoy(){
+  const noms=state.noms||[]; const tokens=noms.length%JAR_SIZE, fills=Math.floor(noms.length/JAR_SIZE);
+  const f=document.getElementById('jarfill'); if(!f) return;
+  f.style.height=(tokens/JAR_SIZE*100)+'%';
+  document.getElementById('jarlab').textContent=`${tokens}/${JAR_SIZE}`;
+  document.getElementById('jartext').textContent=fills?`Filled ${fills} time${fills>1?'s':''}. ${JAR_SIZE-tokens} more for the next team treat.`:`${JAR_SIZE-tokens} more nominations until the team treat.`;
+  document.getElementById('nomList').innerHTML=noms.length?`<div class="small" style="margin-top:12px;font-weight:600">Recent nominations</div>`+noms.slice(-4).reverse().map(n=>`<div class="nom"><b>${esc(n.who)}</b> · ${esc(n.cat)}<div>${esc(n.why)}</div></div>`).join(''):'<p class="small">No nominations yet. Be the first to spot someone.</p>';
+}
+function nominateOpen(){
+  document.getElementById('nomForm').innerHTML=`<form onsubmit="nominate(event)" style="margin-bottom:8px">
+    <input class="field" id="nWho" placeholder="Colleague's name" maxlength="60" required>
+    <select class="field" id="nCat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
+    <textarea class="field" id="nWhy" rows="2" placeholder="What did they do? e.g. turned a furious client into a fan" maxlength="200" required></textarea>
+    <div class="nav" style="margin-top:6px"><button type="button" class="btn ghost" onclick="document.getElementById('nomForm').innerHTML=''">Cancel</button><button class="btn">Send nomination</button></div></form>`;
+  document.getElementById('nWho').focus();
+}
+function nominate(e){
+  e.preventDefault();
+  const who=document.getElementById('nWho').value.trim(), why=document.getElementById('nWhy').value.trim(), cat=document.getElementById('nCat').value;
+  if(!who||!why) return;
+  state.noms=state.noms||[]; state.noms.push({who,why,cat}); state.xp+=10; save();
+  document.getElementById('nomForm').innerHTML='';
+  renderJoy();
+  const r=document.getElementById('jarfill').getBoundingClientRect();
+  burst(r.left+r.width/2, r.top, state.noms.length%JAR_SIZE===0?['🎉','🥳','🍕','🎊','✨']:['💛','✨','🙌']);
+}
+function burst(x,y,emojis){
+  for(let i=0;i<14;i++){ const s=document.createElement('span'); s.className='burst'; s.textContent=emojis[i%emojis.length];
+    s.style.left=x+'px'; s.style.top=y+'px'; s.style.setProperty('--dx',(Math.random()*240-120)+'px'); s.style.setProperty('--dy',(-60-Math.random()*160)+'px'); s.style.setProperty('--r',(Math.random()*120-60)+'deg');
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1200); }
+}
+
+/* =================================================================
+   PRACTICE ARENA
+   ================================================================= */
+function award(key, xp){ state.games=state.games||{}; const first=!state.games[key]; state.games[key]=true; state.xp+=first?xp:Math.round(xp/5); save(); return first?xp:Math.round(xp/5); }
+
+/* ---------- 1. CHAT REPLAYS ---------- */
+// q: g = good, m = middle, b = bad (for agent messages)
+const REPLAYS = [
+{ id:'outage', title:'Fibre down while working from home', client:'Thandi M.', channel:'WhatsApp',
+  versions:{
+   g:[
+    {f:'c',t:'Hi. My fibre has been down since 7am and I work from home. This is the second time this month.'},
+    {f:'a',t:'Hi Thandi, I\'m sorry. Losing your connection on a workday is really stressful, especially twice in a month. Let me check right away.',q:'g',n:'Uses her name, names the feeling, moves to action.'},
+    {f:'a',t:'I can see a fault on the fibre provider\'s network in your area. They haven\'t given a repair time yet, so I won\'t guess one.',q:'g',n:'Honest and clear. Refuses to guess an ETA.'},
+    {f:'c',t:'So I just sit here?'},
+    {f:'a',t:'I\'ve linked your line to the fault so it\'s fixed with the area repair. Your package includes a free LTE backup SIM – want me to activate it so you can work today?',q:'g',n:'Offers something useful within her package.'},
+    {f:'c',t:'Yes please.'},
+    {f:'a',t:'Done. I\'ll WhatsApp you by 1pm with an update, even if there\'s no news yet.',q:'g',n:'Specific follow-up time, promised even without news.'},
+    {f:'c',t:'Thank you, appreciate it 🙏'}],
+   b:[
+    {f:'c',t:'Hi. My fibre has been down since 7am and I work from home. This is the second time this month.'},
+    {f:'a',t:'Account number?',q:'b',n:'Cold. Ignores the client\'s situation completely.'},
+    {f:'c',t:'AH12345. Can you tell me what\'s going on?'},
+    {f:'a',t:'There\'s a Vumatel fault. It\'s their problem, not ours.',q:'b',n:'Blames the FNO. To the client, Afrihost is responsible.'},
+    {f:'c',t:'When will it be fixed?'},
+    {f:'a',t:'Should be by tonight.',q:'b',n:'Guesses an ETA nobody has given. If it\'s wrong, trust is gone.'},
+    {f:'c',t:'And if it isn\'t?'},
+    {f:'a',t:'Then contact us again.',q:'b',n:'Puts all the effort back on the client. No follow-up.'}],
+   m:[
+    {f:'c',t:'Hi. My fibre has been down since 7am and I work from home. This is the second time this month.'},
+    {f:'a',t:'Good morning. Thank you for contacting Afrihost. Please confirm your account number.',q:'m',n:'Polite, but robotic. No acknowledgement of the impact.'},
+    {f:'c',t:'AH12345.'},
+    {f:'a',t:'There is a fault in your area that the fibre provider is working on.',q:'g',n:'Accurate and doesn\'t blame anyone.'},
+    {f:'c',t:'When will it be fixed?'},
+    {f:'a',t:'Hopefully later today.',q:'m',n:'Softer than a promise, but still a guess that sets an expectation.'},
+    {f:'c',t:'Ok...'},
+    {f:'a',t:'We\'ll let you know. Have a good day.',q:'m',n:'Vague follow-up, and misses the LTE backup option.'}]
+  }},
+{ id:'billing', title:'"Why was I charged extra?"', client:'Pieter V.', channel:'WhatsApp',
+  versions:{
+   g:[
+    {f:'c',t:'Why is my invoice R180 more than my package price?? Nobody told me about this.'},
+    {f:'a',t:'Hi Pieter, I understand. An unexpected amount on a bill is upsetting. Let me look at your invoice now.',q:'g',n:'Acknowledges, then acts.'},
+    {f:'a',t:'You upgraded on the 18th. The extra R180 is the new package for the last 12 days of last month, charged on this invoice. It won\'t repeat – from next month you\'ll only see the normal amount.',q:'g',n:'Explains in plain words with the actual dates. No jargon like "pro-rata adjustment".'},
+    {f:'c',t:'Well I wasn\'t told that when I upgraded.'},
+    {f:'a',t:'That\'s fair feedback, and I\'m sorry it wasn\'t explained. The charge itself is correct, so I can\'t remove it, but I\'ve logged your feedback so our upgrade messages explain this better.',q:'g',n:'Honest: doesn\'t promise a credit it can\'t give, but owns the communication gap.'},
+    {f:'c',t:'Ok, at least I understand it now. Thanks.'}],
+   b:[
+    {f:'c',t:'Why is my invoice R180 more than my package price?? Nobody told me about this.'},
+    {f:'a',t:'It\'s a pro-rata charge as per the T&Cs you agreed to.',q:'b',n:'Jargon plus blame. Sounds like "you should have read it".'},
+    {f:'c',t:'I have no idea what that means. I want it removed.'},
+    {f:'a',t:'Fine, I\'ll refund it, don\'t worry.',q:'b',n:'Promises a refund without authority to stop the complaint. When it doesn\'t happen, the client is angrier.'},
+    {f:'c',t:'When?'},
+    {f:'a',t:'Soon.',q:'b',n:'Vague on top of an empty promise.'}],
+   m:[
+    {f:'c',t:'Why is my invoice R180 more than my package price?? Nobody told me about this.'},
+    {f:'a',t:'Hi. You upgraded mid-month, so this is a pro-rata charge for the new package from the 18th to the 30th.',q:'m',n:'Correct, but jumps straight to jargon with no empathy.'},
+    {f:'c',t:'Nobody told me that.'},
+    {f:'a',t:'It is standard for all upgrades.',q:'m',n:'True, but defensive. Doesn\'t acknowledge the feedback.'},
+    {f:'c',t:'Ok whatever.'},
+    {f:'a',t:'Anything else I can help with?',q:'m',n:'Polite close, but the client leaves unhappy.'}]
+  }},
+{ id:'lte', title:'LTE slow every evening', client:'Lerato K.', channel:'WhatsApp',
+  versions:{
+   g:[
+    {f:'c',t:'My LTE is useless at night. Netflix keeps buffering from about 7pm.'},
+    {f:'a',t:'Hi Lerato, that\'s annoying, especially in the evening when you want to relax. Let\'s find out what\'s going on.',q:'g',n:'Warm and relatable.'},
+    {f:'a',t:'Your data is fine and there\'s no outage. Evenings are peak time, when many people share the same tower, so speeds can drop. Where is your router placed?',q:'g',n:'Honest about how wireless works instead of pretending it\'s always fast.'},
+    {f:'c',t:'In the TV cabinet.'},
+    {f:'a',t:'Try moving it near a window, higher up. That often helps a lot. If it\'s still slow tomorrow evening, send me the signal readings from the router page and I\'ll escalate to our wireless team.',q:'g',n:'Practical fix, plus a clear next step and escalation path.'},
+    {f:'c',t:'Will do, thanks!'}],
+   b:[
+    {f:'c',t:'My LTE is useless at night. Netflix keeps buffering from about 7pm.'},
+    {f:'a',t:'Our network is fine. It must be your device.',q:'b',n:'Dismissive and untrue. Blames the client without checking.'},
+    {f:'c',t:'It works fine in the morning though.'},
+    {f:'a',t:'You could upgrade to a bigger package.',q:'b',n:'Sells instead of solving. A bigger package won\'t fix tower congestion.'},
+    {f:'c',t:'So you\'re just trying to sell me something.'}],
+   m:[
+    {f:'c',t:'My LTE is useless at night. Netflix keeps buffering from about 7pm.'},
+    {f:'a',t:'Sorry to hear that. Please restart your router.',q:'m',n:'Polite, but a generic step without checking anything.'},
+    {f:'c',t:'I have, many times.'},
+    {f:'a',t:'Speeds on wireless can vary in the evenings.',q:'g',n:'Honest about peak times.'},
+    {f:'c',t:'So what do I do?'},
+    {f:'a',t:'You can log a ticket if it continues.',q:'m',n:'No placement tips, no ownership. Client has to do the work.'}]
+  }}
+];
+const QNAME={g:'Good',m:'Middle',b:'Bad'};
+let rp={sc:null, order:[], idx:0, timer:null, speed:1, correct:0};
+
+function arena(){
+  const g=state.games||{};
+  app.innerHTML=`<button class="back" onclick="go('home')">← Home</button>
+    <h1>Practice Arena</h1><p class="sub">Games that train your judgement. Play as often as you like; first wins earn full XP.</p>
+    <div class="grid">
+      <button class="card game" onclick="replayMenu()"><span class="gi">💬</span><h3 style="margin:0">Chat Replays</h3>
+        <span class="small">Watch animated client chats. Decide if the agent was Good, Middle or Bad, then see why, message by message.</span>
+        <span class="small">${REPLAYS.filter(r=>g['replay-'+r.id]).length} of ${REPLAYS.length} scenarios cleared</span></button>
+      <button class="card game" onclick="trustStart()"><span class="gi">🧠</span><h3 style="margin:0">Keep the Trust</h3>
+        <span class="small">A mind game. Every reply moves the client's Trust and your Honesty. Shortcuts look good now and cost you later.</span>
+        <span class="small">${g['trust-best']?`Best: ${g['trust-best']} ★`:'Not played yet'}</span></button>
+      <button class="card game" onclick="rapidStart()"><span class="gi">⚡</span><h3 style="margin:0">Say it or Don't</h3>
+        <span class="small">Rapid fire. Six seconds per phrase: would a great agent say it? Build a streak.</span>
+        <span class="small">${g['rapid-best']!=null?`Best: ${g['rapid-best']} / ${RAPID.length}`:'Not played yet'}</span></button>
+    </div>`;
+}
+
+function replayMenu(){
+  const g=state.games||{};
+  app.innerHTML=`<button class="back" onclick="arena()">← Practice Arena</button>
+    <h1>Chat Replays</h1><p class="sub">Each scenario has three agents handling the same client. They play in random order. Rate each one.</p>
+    <div class="grid">${REPLAYS.map(r=>`<button class="card game" onclick="replayStart('${r.id}')">
+      <span class="gi">💬</span><h3 style="margin:0">${esc(r.title)}</h3><span class="small">${r.channel} · 3 chats</span>
+      ${g['replay-'+r.id]?'<span class="tag good">Cleared</span>':''}</button>`).join('')}</div>`;
+}
+
+function replayStart(id){
+  rp.sc=REPLAYS.find(r=>r.id===id);
+  rp.order=['g','m','b'].sort(()=>Math.random()-.5);
+  rp.idx=0; rp.correct=0; replayPlay();
+}
+function replayPlay(){
+  clearTimeout(rp.timer);
+  const sc=rp.sc, v=rp.order[rp.idx], msgs=sc.versions[v];
+  app.innerHTML=`<button class="back" onclick="clearTimeout(rp.timer);replayMenu()">← Chat Replays</button>
+    <h1 style="font-size:20px">${esc(sc.title)}</h1><p class="sub">Agent ${rp.idx+1} of 3 · watch the chat, then rate the agent.</p>
+    <div class="phone"><div class="top"><span class="av">${sc.client.split(' ').map(x=>x[0]).join('')}</span><span><b>${esc(sc.client)}</b><small>Afrihost Support · ${sc.channel}</small></span></div>
+      <div class="thread" id="thread"></div></div>
+    <div class="controls"><button class="btn ghost" onclick="replayPlay()">↺ Replay</button>
+      <button class="btn ghost" id="spd" onclick="rp.speed=rp.speed===1?2:1;this.textContent=rp.speed===1?'Speed 1×':'Speed 2×'">${rp.speed===1?'Speed 1×':'Speed 2×'}</button>
+      <button class="btn ghost" onclick="replaySkip()">Skip to end</button></div>
+    <div id="rateBox"></div>`;
+  const th=document.getElementById('thread'); let i=0;
+  const step=()=>{
+    if(i>=msgs.length) return replayAsk();
+    const m=msgs[i]; const ty=document.createElement('div'); ty.className='typing '+(m.f==='a'?'a':''); ty.innerHTML='<i></i><i></i><i></i>';
+    th.appendChild(ty); th.scrollTop=th.scrollHeight;
+    const typeTime=Math.min(1800, 500+m.t.length*14)/rp.speed;
+    rp.timer=setTimeout(()=>{ ty.remove(); th.appendChild(bubble(m,false)); th.scrollTop=th.scrollHeight; i++; rp.timer=setTimeout(step, 450/rp.speed); }, typeTime);
+  };
+  step();
+}
+function bubble(m, annotate){
+  const d=document.createElement('div');
+  d.className='msg '+m.f+(annotate&&m.q?' tagged '+m.q:'');
+  d.innerHTML=`<span class="who">${m.f==='a'?'Agent':'Client'}</span>${esc(m.t)}${annotate&&m.q?`<span class="ann">${QNAME[m.q]}: ${esc(m.n)}</span>`:''}`;
+  return d;
+}
+function replaySkip(){
+  clearTimeout(rp.timer);
+  const th=document.getElementById('thread'); th.innerHTML='';
+  rp.sc.versions[rp.order[rp.idx]].forEach(m=>th.appendChild(bubble(m,false)));
+  th.scrollTop=th.scrollHeight; replayAsk();
+}
+function replayAsk(){
+  const box=document.getElementById('rateBox'); if(!box||box.dataset.done) return; box.dataset.done=1;
+  box.innerHTML=`<p style="text-align:center;font-weight:600;margin-bottom:0">How did this agent do?</p>
+    <div class="rate"><button class="rg" onclick="replayRate('g')">👍 Good</button><button class="rm" onclick="replayRate('m')">😐 Middle</button><button class="rb" onclick="replayRate('b')">👎 Bad</button></div>`;
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function replayRate(pick){
+  const v=rp.order[rp.idx], ok=pick===v; if(ok) rp.correct++;
+  const th=document.getElementById('thread'); th.innerHTML='';
+  rp.sc.versions[v].forEach(m=>th.appendChild(bubble(m,true)));
+  th.scrollTop=0;
+  const box=document.getElementById('rateBox');
+  const last=rp.idx===2;
+  box.innerHTML=`<div class="card" style="max-width:420px;margin:12px auto">
+    <div class="feedback ${ok?'ok':'no'}"><b>${ok?'Spot on.':'Not quite.'}</b> This agent was <span class="pill ${v}">${QNAME[v]}</span>${ok?'':` – you said ${QNAME[pick]}`}. Scroll the chat above: each agent message is now marked with what helped or hurt.</div>
+    <div class="nav"><span></span><button class="btn" onclick="${last?'replayDone()':'rp.idx++;replayPlay()'}">${last?'See score':'Next agent'}</button></div></div>`;
+}
+function replayDone(){
+  const all=rp.correct===3; let xp=0;
+  if(all) xp=award('replay-'+rp.sc.id,40); else { state.xp+=5; save(); xp=5; }
+  app.innerHTML=`<button class="back" onclick="replayMenu()">← Chat Replays</button>
+    <div class="card" style="text-align:center;max-width:520px;margin:0 auto"><span class="tag ${all?'good':'grey'}">${all?'Scenario cleared':'Try again'}</span>
+    <div class="score">${rp.correct} / 3</div><p class="small">+${xp} XP. ${all?'You can tell great service from "almost good enough".':'Get all three right to clear the scenario. The middle agent is the tricky one: polite and accurate isn\'t the same as great.'}</p>
+    <p style="text-align:left"><b>What separates Good from Middle</b></p><ul class="clean small" style="text-align:left"><li>Names the client\'s feeling, not just the fault</li><li>Never guesses times or promises outside their control</li><li>Offers something useful, even when the main fix isn\'t theirs</li><li>Ends with a specific follow-up the client can hold them to</li></ul>
+    <div class="nav"><button class="btn ghost" onclick="replayStart('${rp.sc.id}')">Play again</button><button class="btn" onclick="replayMenu()">More scenarios</button></div></div>`;
+}
+
+/* ---------- 2. KEEP THE TRUST ---------- */
+const TRUST = {
+  n1:{ctx:'New WhatsApp from Sipho. He signed up for fibre three weeks ago.', client:'"Three weeks and still no installation! When is the installer coming??"', opts:[
+    {t:'"So sorry! The installer will definitely be there on Friday."', tr:+15, ho:-30, flag:'promise', why:'Feels great for him now, but you don\'t control installer dates. You\'ve planted a time bomb.'},
+    {t:'"I\'m sorry it\'s taken this long, that\'s frustrating. Let me check exactly where your order is."', tr:+10, ho:0, why:'Empathy plus action, with no promise you can\'t keep.'},
+    {t:'"Installations are done by the fibre provider, so you\'ll need to ask them."', tr:-25, ho:0, why:'True, but it pushes the client away. He chose Afrihost; we manage the FNO for him.'}], next:'n2'},
+  n2:{ctx:'Order status: <b>awaiting FNO site survey</b>. No date has been given.', client:'"Well? What\'s happening?"', opts:[
+    {t:'"The fibre provider still needs to do a site survey before they can book the install. They haven\'t given a date yet, so I\'ve escalated it to them today."', tr:+10, ho:0, why:'Plain, honest and shows you\'ve done something.'},
+    {t:'"It\'s all in progress, nothing to worry about."', tr:-5, ho:-15, why:'Vague. It hides the real status, and clients can tell.'},
+    {t:'"The survey\'s done, the install should be any day now."', tr:+10, ho:-35, flag:'lie', why:'That isn\'t what the system says. A small lie now becomes a big one later.'}], next:'n3'},
+  n3:{client:'"This is ridiculous. I\'m paying for nothing!"', opts:[
+    {t:'"You\'re right to be upset, and you shouldn\'t pay for something you can\'t use. Let me check whether billing has started."', tr:+15, ho:0, why:'Validates the concern and checks the facts before answering.'},
+    {t:'"Don\'t worry, you\'re definitely not being billed."', tr:+5, ho:-15, why:'You haven\'t checked. If he is being billed, you\'ve misled him.'},
+    {t:'"Please calm down, sir."', tr:-20, ho:0, why:'Telling someone to calm down almost always does the opposite.'}], next:'n4'},
+  n4:{ctx:'You checked: billing has not started. Good news to share.', client:'"So what happens now?"', opts:[
+    {t:'"Billing hasn\'t started, so you\'re not paying yet. I\'ll chase the provider daily and WhatsApp you by Thursday 12:00, even if there\'s no news."', tr:+15, ho:0, flag:'followup', why:'Specific, honest and something you control: a follow-up time.'},
+    {t:'"We\'ll let you know when we hear something."', tr:-5, ho:0, why:'No time, no owner. Clients hear "we\'ll forget about you".'},
+    {t:'"While you wait, can I interest you in a faster package?"', tr:-15, ho:0, why:'Selling to an unhappy client who has no service yet feels tone-deaf.'}], next:'n5'}
+};
+let tg={trust:40, honest:100, flags:{}, log:[]};
+function trustStart(){ tg={trust:40, honest:100, flags:{}, log:[]}; trustNode('n1',null); }
+function clamp(x){ return Math.max(0,Math.min(100,x)); }
+function meterHTML(d){
+  const col=v=>v>=70?'var(--good)':v>=40?'var(--warn)':'var(--bad)';
+  const dl=x=>x?`<span class="delta ${x>0?'up':'down'}">${x>0?'+':''}${x}</span>`:'';
+  return `<div class="meters"><div class="meter"><div class="lab"><span>Client trust ${d?dl(d.tr):''}</span><span>${tg.trust}</span></div><div class="track"><div class="fill" style="width:${tg.trust}%;background:${col(tg.trust)}"></div></div></div>
+    <div class="meter"><div class="lab"><span>Your honesty ${d?dl(d.ho):''}</span><span>${tg.honest}</span></div><div class="track"><div class="fill" style="width:${tg.honest}%;background:${col(tg.honest)}"></div></div></div></div>`;
+}
+function trustNode(id, last){
+  if(id==='n5') return trustConsequence(last);
+  const n=TRUST[id];
+  app.innerHTML=`<div class="lesson"><button class="back" onclick="arena()">← Practice Arena</button>
+    <span class="tag">Keep the Trust · Move ${+id.slice(1)} of 4</span><h1 style="margin-top:6px;font-size:20px">Get Sipho through a delayed install</h1>
+    ${meterHTML(last)}
+    ${last?`<div class="feedback ${last.tr>0&&last.ho===0?'ok':'no'}" style="margin-bottom:10px">${last.why}</div>`:''}
+    <div class="card">${n.ctx?`<div class="event">${n.ctx}</div>`:''}<div class="client"><b>SIPHO</b>${n.client}</div>
+    <p class="small">Your reply:</p>${n.opts.map((o,k)=>`<button class="opt" onclick="trustPick('${id}',${k})">${esc(o.t)}</button>`).join('')}</div></div>`;
+}
+function trustPick(id,k){
+  const o=TRUST[id].opts[k];
+  tg.trust=clamp(tg.trust+o.tr); tg.honest=clamp(tg.honest+o.ho);
+  if(o.flag) tg.flags[o.flag]=true;
+  tg.log.push({q:TRUST[id].client, a:o.t, why:o.why});
+  trustNode(TRUST[id].next, o);
+}
+function trustConsequence(last){
+  let ev, d;
+  if(tg.flags.promise||tg.flags.lie){
+    ev=`<b>Friday comes.</b> The FNO still hasn't done the site survey, never mind the install.<div class="client" style="margin-top:10px"><b>SIPHO</b>"You told me ${tg.flags.promise?'the installer was coming Friday':'the survey was done'}. I took the day off for nothing. You lied to me."</div>`;
+    d={tr:-40,ho:0}; if(tg.flags.followup) ev+=`<p class="small">Your Thursday update helped a little, but it couldn't undo the earlier promise.</p>`, d.tr=-25;
+  } else if(tg.flags.followup){
+    ev=`<b>Thursday 12:00.</b> Still no survey date, but you send the update you promised and confirm you've escalated again.<div class="client" style="margin-top:10px"><b>SIPHO</b>"Thanks for actually keeping me posted. Appreciate it."</div>`;
+    d={tr:+20,ho:0};
+  } else {
+    ev=`<b>A week passes.</b> Nobody contacts Sipho.<div class="client" style="margin-top:10px"><b>SIPHO</b> posts on social media: "Afrihost has ghosted me for a month."</div>`;
+    d={tr:-25,ho:0};
+  }
+  tg.trust=clamp(tg.trust+d.tr);
+  app.innerHTML=`<div class="lesson"><span class="tag">Keep the Trust · What happened next</span><h1 style="margin-top:6px;font-size:20px">Consequences arrive</h1>
+    ${meterHTML(d)}<div class="card">${ev}</div>
+    <div class="nav"><span></span><button class="btn" onclick="trustEnd()">See your result</button></div></div>`;
+}
+function trustEnd(){
+  const s=(tg.trust>=75&&tg.honest>=90)?3:(tg.trust>=50&&tg.honest>=70)?2:(tg.trust>=30)?1:0;
+  const titles=['Trust lost','Getting there','Solid agent','Trusted advisor'];
+  state.games=state.games||{}; const prev=state.games['trust-best']||0;
+  let xp=0; if(s===3) xp=award('trust-3',60); else { state.xp+=5*s; xp=5*s; }
+  state.games['trust-best']=Math.max(prev,s); save();
+  app.innerHTML=`<div class="lesson"><button class="back" onclick="arena()">← Practice Arena</button>
+    <div class="card" style="text-align:center"><div class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><h2 style="margin:4px 0">${titles[s]}</h2>
+    <p>Trust ${tg.trust} · Honesty ${tg.honest} · +${xp} XP</p>
+    <p class="small">The lesson of this game: <b>shortcuts raise trust today and destroy it later</b>. Honesty and a promised follow-up are the only moves that keep paying off.</p></div>
+    <h2>Your moves, reviewed</h2>
+    ${tg.log.map((l,i)=>`<div class="card" style="margin-bottom:10px"><div class="small">Move ${i+1} · Sipho: ${l.q}</div><p style="margin:6px 0"><b>You:</b> ${esc(l.a)}</p><div class="small">${l.why}</div></div>`).join('')}
+    <div class="nav"><button class="btn ghost" onclick="arena()">Back to Arena</button><button class="btn" onclick="trustStart()">Play again</button></div></div>`;
+}
+
+/* ---------- 3. SAY IT OR DON'T ---------- */
+const RAPID = [
+  {p:'"Let me find out for you."', s:true},
+  {p:'"That\'s not my department."', s:false, better:'"Let me get you to the right team and stay on the line until they pick up."'},
+  {p:'"I\'ll update you by 3pm, even if there\'s no news."', s:true},
+  {p:'"Calm down."', s:false, better:'"I can hear how frustrating this is. Let\'s sort it out."'},
+  {p:'"It should be fixed soon."', s:false, better:'"There\'s no repair time yet. I\'ll update you by 2pm."'},
+  {p:'"That sounds really frustrating."', s:true},
+  {p:'"You should have read the T&Cs."', s:false, better:'"Let me explain how that works, and I\'m sorry it wasn\'t clearer when you signed up."'},
+  {p:'"Here\'s what I can do."', s:true},
+  {p:'"That\'s Vumatel\'s problem."', s:false, better:'"There\'s a fault on the fibre provider\'s network. I\'ve logged it and I\'m following it up for you."'},
+  {p:'"I made a mistake there. Let me correct it."', s:true},
+  {p:'"Our network never has problems."', s:false, better:'"Let me check for any issues in your area first."'},
+  {p:'"Can I place you on hold for about 2 minutes while I check your line?"', s:true},
+  {p:'"As I already said…"', s:false, better:'"Let me explain that another way."'},
+  {p:'"I don\'t have a date yet, and I don\'t want to guess."', s:true},
+  {p:'"There\'s nothing I can do."', s:false, better:'"I can\'t change that, but here\'s what I can do…"'}
+];
+let rf={order:[],i:0,score:0,streak:0,best:0,t:null,start:0,misses:[]};
+const RF_TIME=6000;
+function rapidStart(){
+  rf={order:[...RAPID].sort(()=>Math.random()-.5),i:0,score:0,streak:0,best:0,t:null,misses:[]};
+  app.innerHTML=`<div class="lesson"><button class="back" onclick="arena()">← Practice Arena</button>
+    <h1>Say it or Don't</h1><p class="sub">${RAPID.length} phrases, 6 seconds each. Tap <b>Say it</b> if a great agent would say it, <b>Don't</b> if not. Keyboard: ← Say it, → Don't.</p>
+    <div class="card" style="text-align:center"><button class="btn" onclick="rapidNext()">Start</button></div></div>`;
+}
+function rapidNext(){
+  cancelAnimationFrame(rf.t);
+  if(rf.i>=rf.order.length) return rapidEnd();
+  const it=rf.order[rf.i];
+  app.innerHTML=`<div class="lesson"><button class="back" onclick="cancelAnimationFrame(rf.t);arena()">← Practice Arena</button>
+    <div class="hud"><span>Phrase <b>${rf.i+1}</b> / ${rf.order.length}</span><span>Score <b>${rf.score}</b></span><span>Streak <b>${rf.streak}</b>${rf.streak>=3?' 🔥':''}</span></div>
+    <div class="timer"><i id="tbar"></i></div>
+    <div class="card" id="pcard"><div class="phrase">${esc(it.p)}</div>
+      <div class="big2"><button class="sayb" onclick="rapidAns(true)">👍 Say it</button><button class="dont" onclick="rapidAns(false)">✋ Don't</button></div>
+      <div id="rfb"></div></div></div>`;
+  rf.start=performance.now(); rf.locked=false;
+  const tick=now=>{ const left=1-(now-rf.start)/RF_TIME; const bar=document.getElementById('tbar'); if(!bar) return;
+    bar.style.width=Math.max(0,left*100)+'%'; if(left<=0) return rapidAns(null); rf.t=requestAnimationFrame(tick); };
+  rf.t=requestAnimationFrame(tick);
+}
+function rapidAns(ans){
+  if(rf.locked) return; rf.locked=true; cancelAnimationFrame(rf.t);
+  const it=rf.order[rf.i], ok=ans===it.s;
+  if(ok){ rf.score++; rf.streak++; rf.best=Math.max(rf.best,rf.streak); } else { rf.streak=0; rf.misses.push(it); }
+  const card=document.getElementById('pcard'); if(!ok) card.classList.add('shake');
+  document.querySelectorAll('.big2 button').forEach(b=>b.disabled=true);
+  document.getElementById('rfb').innerHTML=`<div class="feedback ${ok?'ok':'no'}"><b>${ans===null?'Too slow!':ok?'Correct.':'Not quite.'}</b> ${it.s?'A great agent would say this.':'Better: '+esc(it.better)}</div>
+    <div class="nav"><span></span><button class="btn" id="rnext" onclick="rf.i++;rapidNext()">${rf.i<rf.order.length-1?'Next':'Finish'}</button></div>`;
+  document.getElementById('rnext').focus();
+}
+document.addEventListener('keydown',e=>{
+  if(!document.querySelector('.big2')||rf.locked) return;
+  if(e.key==='ArrowLeft') rapidAns(true); if(e.key==='ArrowRight') rapidAns(false);
+});
+function rapidEnd(){
+  state.games=state.games||{}; state.games['rapid-best']=Math.max(state.games['rapid-best']||0,rf.score);
+  let xp; if(rf.score>=13) xp=award('rapid-13',40); else { state.xp+=rf.score; xp=rf.score; save(); }
+  app.innerHTML=`<div class="lesson"><button class="back" onclick="arena()">← Practice Arena</button>
+    <div class="card" style="text-align:center"><span class="tag ${rf.score>=13?'good':'grey'}">${rf.score>=13?'Sharp instincts':'Keep practising'}</span>
+    <div class="score">${rf.score} / ${rf.order.length}</div><p class="small">Best streak ${rf.best} · +${xp} XP${rf.score<13?' · score 13+ for the badge':''}</p></div>
+    ${rf.misses.length?`<h2>Phrases to remember</h2>${rf.misses.map(m=>`<div class="card" style="margin-bottom:10px"><b>${esc(m.p)}</b><div class="small">${m.s?'This is a good phrase – use it.':'Say instead: '+esc(m.better)}</div></div>`).join('')}`:''}
+    <div class="nav"><button class="btn ghost" onclick="arena()">Back to Arena</button><button class="btn" onclick="rapidStart()">Play again</button></div></div>`;
+}
+
+
+const DATA = {"btj": {"title": "Back-To-Joy", "tagline": "30 short sessions to get your rhythm, confidence and joy back. Your path, your pace.", "options": [{"key": "agree", "label": "This makes sense and I agree"}, {"key": "disagree", "label": "I understand it, but I don't agree"}, {"key": "unclear", "label": "I'm not clear on this"}], "phase": "Start where you are", "days": [{"day": 1, "title": "Welcome to your Back-To-Joy Path", "minutes": 8, "goal": "Know how the path works and why it's built around you.", "film": "bt01", "cards": [{"h": "Why Back-To-Joy", "body": "<p>Everyone has stretches where the job feels heavier: more angry calls, a dip in QA scores, less energy. That's normal, and it's fixable.<\/p><p>Back-To-Joy is 30 short sessions, about 10 minutes each, to help you get your rhythm, confidence and joy back. It's built on the AfriJoy mantra: <b>bring joy by being joy<\/b>, and that starts with looking after you.<\/p>"}, {"h": "How each session works", "body": "<ol class='clean'><li><b>Watch<\/b> a short video (under a minute)<\/li><li><b>Read<\/b> one or two short cards<\/li><li><b>Do<\/b> a small activity, usually on your next shift<\/li><li><b>Your take:<\/b> answer one question and say whether it makes sense to you, whether you agree, or whether it's unclear<\/li><\/ol><p>If something is unclear, you'll get another way of explaining it straight away.<\/p>"}, {"h": "Private by design", "body": "<p>Your answers are visible only to you. The training team sees anonymous totals, like \"40% found Day 7 unclear\", so they can improve the course. No names, ever.<\/p><p>The <b>Ask a lead for advice<\/b> button is always on screen. Nothing goes to a lead unless you press it.<\/p>"}], "activity": "Pick a regular time for your session: before your shift, after your break, or at the end of the day. Add it to your calendar for the next 30 working days.", "take": {"q": "How do you feel about starting a 30-day path that's fully in your hands?", "unclear": "Think of it like a fitness app for your work: short daily sessions, your own goals, and you track your own progress. Nobody assigns it or grades you; you decide what to work on.", "disagree": "What would make the path feel more useful or more comfortable for you? Your answer is anonymous and helps improve the course."}, "quiz": [{"t": "mc", "q": "Who can see the answers you give in the Back-To-Joy Path?", "opts": [{"o": "Your team lead", "ok": false, "fb": "Leads only see what you choose to share with the Ask a lead button."}, {"o": "Only you. The training team sees anonymous totals, never names.", "ok": true, "fb": "Right. Your answers are private by design."}, {"o": "The QA team", "ok": false, "fb": "QA doesn't see your course answers at all."}, {"o": "Everyone on your shift", "ok": false, "fb": "Nobody else sees your answers. They're yours."}], "g": "Private by design. Anonymous totals like \"40% found Day 7 unclear\" help improve the course, with no names, ever."}, {"t": "tf", "q": "Nothing goes to a team lead unless you press \"Ask a lead for advice\" yourself.", "a": true, "right": "Right. Help is on your terms.", "wrong": "It's true. The button is always there, but only you decide when to use it.", "g": "You choose if and when to ask a lead for advice."}, {"t": "match", "q": "Match each part of a session with what you do.", "pairs": [["Watch", "A short video, under a minute"], ["Read", "One or two short cards"], ["Do", "A small activity, usually on your next shift"], ["Your take", "One question on whether it makes sense to you"]], "g": "Every session follows the same four steps and takes about 10 minutes."}]}, {"day": 2, "title": "Where am I now?", "minutes": 12, "goal": "Find your focus areas with an honest, private self-check.", "film": "bt02", "cards": [{"h": "Why diagnose first", "body": "<p>Doing more training doesn't help if it's the wrong training. Someone who's exhausted doesn't need another troubleshooting module, and someone with a knowledge gap won't fix it with a pep talk.<\/p><p>So today you'll work out <b>which of four areas<\/b> is weighing on you most.<\/p>"}, {"h": "Be honest, it's private", "body": "<p>Rate each statement from 1 (not like me) to 4 (very like me). There are no right answers, and nobody else sees your scores.<\/p><p>Most people have one or two focus areas. That's the point: you'll know where to put your energy.<\/p>"}], "activity": "Complete the 12-statement self-check. Write down your main focus area and your score in each track. You'll repeat it on Day 29.", "take": {"q": "Does your result match how work has felt lately?", "unclear": "Your highest-scoring area is simply where the statements sounded most like you. For example, if 'I forget follow-ups' and 'my notes are rushed' felt true, your focus is Habits.", "disagree": "Which area do you think is really your focus, and why? Trust your own view; you can choose a different focus area."}, "quiz": [{"t": "mc", "q": "You agreed most with \"I sometimes forget follow-ups I promised\" and \"My ticket notes are rushed\". Which focus area fits best?", "opts": [{"o": "Skills", "ok": false, "fb": "Skills is about not knowing the next troubleshooting step or billing answer."}, {"o": "Confidence", "ok": false, "fb": "Confidence is about dread, self-doubt and guessing instead of saying \"I don't know yet\"."}, {"o": "Habits", "ok": true, "fb": "Right. Follow-ups and notes are habits that have slipped."}, {"o": "Energy", "ok": false, "fb": "Energy is about feeling drained and not recharging on breaks."}], "g": "Your highest-scoring track is where the statements sounded most like you."}, {"t": "tf", "q": "Your Day 2 self-check score is compared with the rest of your team.", "a": false, "right": "Right. It's private, and you compare it with your own Day 29 result.", "wrong": "Not quite. You're measured against yourself only, and nobody else sees your scores.", "g": "The self-check is just for you. You repeat it on Day 29 to see your own shift."}, {"t": "match", "q": "Match each self-check statement with its track.", "pairs": [["I'm often unsure which troubleshooting step comes next", "Skills"], ["I dread picking up calls when the queue is full of angry clients", "Confidence"], ["I jump between tickets without finishing one properly", "Habits"], ["I feel drained before my shift even starts", "Energy"]], "g": "Work usually gets heavy for one of four reasons, and each needs a different fix."}]}, {"day": 3, "title": "My two goals", "minutes": 10, "goal": "Set two specific goals and one if-then plan.", "film": "bt03", "cards": [{"h": "Make goals specific and yours", "body": "<p>Pick <b>two goals<\/b> linked to your focus area. Good goals are:<\/p><ul class='clean'><li><b>Specific:<\/b> \"Confirm a follow-up time on every call\", not \"be better\"<\/li><li><b>In your control:<\/b> about what you do, not what clients do<\/li><li><b>Visible:<\/b> you can tell at the end of a shift whether you did it<\/li><\/ul>"}, {"h": "If-then plans", "body": "<p>Research by psychologist Peter Gollwitzer and colleagues found that people who plan <b>when and where<\/b> they'll act, in an \"if X, then I'll do Y\" form, are much more likely to follow through than people who only set a goal.<\/p><p>Example: <i>\"If a client sounds angry, then I'll name the feeling before I ask for their account number.\"<\/i><\/p>"}], "activity": "Write your two goals and one if-then plan in your Back-To-Joy notebook (the private page in this course). Stick a copy at your desk.", "take": {"q": "Do your two goals feel specific and in your control?", "unclear": "Test each goal with one question: at the end of today's shift, could I say yes or no to whether I did it? If not, make it more specific.", "disagree": "What makes goal-setting feel unhelpful for you? Some people prefer one habit instead of two goals; that's fine too."}, "quiz": [{"t": "mc", "q": "Which goal is most specific and in your control?", "opts": [{"o": "Be more positive", "ok": false, "fb": ""}, {"o": "Have fewer angry clients", "ok": false, "fb": ""}, {"o": "Get better QA scores", "ok": false, "fb": ""}, {"o": "Confirm a follow-up time before ending every call", "ok": true, "fb": ""}], "g": "It's something you do, every call, and you can check it at the end of the shift."}, {"t": "mc", "q": "Which one is an if-then plan?", "opts": [{"o": "\"I'll be calmer with angry clients.\"", "ok": false, "fb": "That's a wish. It doesn't say when or what you'll do."}, {"o": "If a client sounds angry, then I'll name the feeling before I ask for their account number.", "ok": true, "fb": "Right. It links a clear moment to a clear action."}, {"o": "\"I want better QA scores this month.\"", "ok": false, "fb": "That's an outcome, not a plan for when and how you'll act."}, {"o": "\"Angry clients should be nicer to agents.\"", "ok": false, "fb": "That's about the client, not something you control."}], "g": "If-then plans say when and where you'll act, which makes you much more likely to follow through."}, {"t": "tf", "q": "\"Have fewer angry clients\" is a good goal because it's specific.", "a": false, "right": "Right. A good goal is about what you do, and you can check it at the end of a shift.", "wrong": "Not quite. It depends on what clients do, so it isn't in your control.", "g": "Good goals are specific, in your control and visible at the end of a shift."}]}]}, "ei": [{"id": "ei0", "title": "What emotional intelligence is", "quiz": [{"t": "mc", "q": "Two agents fix the same fault. One client leaves angrier, the other calmer. What made the difference?", "opts": [{"o": "A faster fix", "ok": false, "fb": "Both fixes were the same. The difference wasn't technical."}, {"o": "How each agent handled feelings on the call", "ok": true, "fb": "Yes! Same fix, different feeling. That difference is emotional intelligence."}, {"o": "A longer call", "ok": false, "fb": "Call length wasn't the difference. How the agent handled feelings was."}, {"o": "Luck with the client", "ok": false, "fb": "It's not luck. It's a skill you can build."}], "g": "Same fix. Different feeling. The difference is emotional intelligence."}, {"t": "mc", "q": "Which of these is one of the five parts of emotional intelligence?", "opts": [{"o": "Typing speed", "ok": false, "fb": "Useful, but not part of emotional intelligence."}, {"o": "Product knowledge", "ok": false, "fb": "Important for the job, but not one of the five parts."}, {"o": "Motivating yourself", "ok": true, "fb": "Correct! The five are knowing your emotions, managing them, motivating yourself, reading others and handling relationships."}, {"o": "Working longer hours", "ok": false, "fb": "Not one of the five parts."}], "g": "The five parts: know your emotions, manage them, motivate yourself, read others, handle relationships."}, {"t": "mc", "q": "\"Moods are contagious\" means…", "opts": [{"o": "You should avoid stressed clients", "ok": false, "fb": "Avoiding isn't the point. Your mood can help them."}, {"o": "Your calm, warm tone can travel down the line and lift the client", "ok": true, "fb": "Exactly. Moods travel, so bring the one you want the client to catch."}, {"o": "Clients decide the mood of every call", "ok": false, "fb": "You have a lot of influence over the mood too."}, {"o": "Feelings don't matter on technical calls", "ok": false, "fb": "They matter on every call."}], "g": "Moods travel down the line. Stay calm and warm, and the client's mood lifts too."}]}, {"id": "ei1", "title": "Know yourself", "quiz": [{"t": "mc", "q": "Why is it helpful to name a feeling, like \"This is anger I'm feeling\"?", "opts": [{"o": "It makes the feeling disappear at once", "ok": false, "fb": "Naming doesn't erase it, but it shrinks it."}, {"o": "Naming it gives you a choice about what to do next", "ok": true, "fb": "Yes! Name it to tame it. Once it's named, you can choose your response."}, {"o": "So the client knows how you feel", "ok": false, "fb": "Naming is for you, quietly, not for the client."}, {"o": "It proves you were right to be angry", "ok": false, "fb": "It's about noticing, not about being right."}], "g": "Name it to tame it. Naming a feeling gives you a choice."}, {"t": "mc", "q": "Which of these is an early body signal that stress is building?", "opts": [{"o": "Finishing a ticket on time", "ok": false, "fb": "That's a win, not a warning light."}, {"o": "Tight shoulders or faster typing", "ok": true, "fb": "Correct! Your body tells you first. These are your warning lights."}, {"o": "A steady, calm voice", "ok": false, "fb": "That's a sign you're in control."}, {"o": "Taking your break when it's due", "ok": false, "fb": "That's good self-care."}], "g": "Tight shoulders, faster typing and a racing heart are warning lights."}, {"t": "mc", "q": "Why go \"one word deeper\" than \"stressed\"?", "opts": [{"o": "Precise words point to what you actually need", "ok": true, "fb": "Exactly. Frustrated, worried and tired each need something different."}, {"o": "It sounds more professional", "ok": false, "fb": "It's not about sounding good, it's about knowing what you need."}, {"o": "\"Stressed\" isn't a real feeling", "ok": false, "fb": "It's real, just too broad to act on."}, {"o": "So you can explain it to the client", "ok": false, "fb": "This is for you, not the client."}], "g": "Frustrated? Worried? Tired? Precise words point to what you need."}, {"t": "mc", "q": "What are the steps of the 10-second check-in before a shift?", "opts": [{"o": "Log in, coffee, queue, go", "ok": false, "fb": "Those are useful, but they're not the check-in."}, {"o": "Body, name it, weather, next", "ok": true, "fb": "You've got it! Body, name it, weather, next."}, {"o": "Breathe, smile, sit, start", "ok": false, "fb": "Close in spirit, but the check-in is body, name it, weather, next."}, {"o": "Read the news, check email, start calls", "ok": false, "fb": "Not the check-in."}], "g": "The 10-second check-in: body, name it, weather, next."}]}, {"id": "ei2", "title": "The emotional hijack"}, {"id": "ei3", "title": "Manage your emotions"}, {"id": "ei4", "title": "Motivate yourself"}, {"id": "ei5", "title": "Read the client"}, {"id": "ei6", "title": "Set the tone"}, {"id": "ei7", "title": "EI in the team"}]};
+const VTT = {"bt01": "WEBVTT\n\n1\n00:00:00.250 --> 00:00:04.306\nWelcome to your Back-To-Joy Path. Thirty short sessions, at your own pace.\n\n2\n00:00:05.750 --> 00:00:11.460\nThis path is yours. You choose your goals, and your answers stay private. Nobody is checking up on you.\n\n3\n00:00:14.750 --> 00:00:19.032\nIf you ever want advice, one tap asks a team lead. Only you decide when.\n", "bt02": "WEBVTT\n\n1\n00:00:00.250 --> 00:00:02.979\nWork usually gets heavy for one of four reasons.\n\n2\n00:00:06.250 --> 00:00:12.416\nA skills gap, shaken confidence, habits that slipped, or low energy. Each needs a different fix.\n\n3\n00:00:17.250 --> 00:00:20.854\nToday's self-check takes two minutes and only you see the result.\n", "bt03": "WEBVTT\n\n1\n00:00:00.250 --> 00:00:02.811\n'Do better' isn't a goal. It's a fog.\n\n2\n00:00:06.250 --> 00:00:10.378\nSpecific goals show the way: what you'll do, when, and how you'll know.\n\n3\n00:00:15.250 --> 00:00:20.641\nMake one if-then plan. Plans like this make you much more likely to follow through.\n", "ei0": "WEBVTT\n\n1\n00:00:00.250 --> 00:00:04.580\nWelcome to AfriJoy Academy. This is emotional intelligence at work.\n\n2\n00:00:05.750 --> 00:00:10.444\nTwo agents can fix the same fault. One client leaves angrier, the other calmer.\n\n3\n00:00:12.250 --> 00:00:20.333\nEmotional intelligence has five parts: know your emotions, manage them, motivate yourself, read others, and handle relationships.\n\n4\n00:00:22.250 --> 00:00:27.904\nMoods are contagious. Stay calm and warm, and your tone travels down the line and lifts the client.\n\n5\n00:00:29.750 --> 00:00:33.271\nThat's the science behind our mantra. Bring joy by being joy.\n", "ei1": "WEBVTT\n\n1\n00:00:00.250 --> 00:00:05.973\nModule one: know yourself. Self-awareness is the foundation of emotional intelligence.\n\n2\n00:00:06.950 --> 00:00:12.138\nWhen a feeling rises, name it: this is anger I'm feeling. Naming it gives you a choice.\n\n3\n00:00:13.450 --> 00:00:19.648\nYour body tells you first: tight shoulders, faster typing, a racing heart. Those are your warning lights.\n\n4\n00:00:21.450 --> 00:00:27.761\nGo one word deeper than stressed. Frustrated? Worried? Tired? Precise words point to what you need.\n\n5\n00:00:29.450 --> 00:00:33.763\nBefore each shift, do a ten-second check-in: body, name it, weather, next.\n"};
+const HERO_SVG = "<svg viewBox=\"0 0 480 360\" preserveAspectRatio=\"xMidYMax slice\" aria-hidden=\"true\">\n            <rect width=\"480\" height=\"360\" fill=\"#c41240\"/>\n            <circle cx=\"330\" cy=\"110\" r=\"88\" fill=\"#ffffff\" opacity=\".08\"/><circle cx=\"330\" cy=\"110\" r=\"62\" fill=\"#ffffff\" opacity=\".14\"/><circle cx=\"330\" cy=\"110\" r=\"42\" fill=\"#ffd9e2\"/><circle cx=\"318\" cy=\"98\" r=\"14\" fill=\"#ffffff\" opacity=\".6\"/>\n            <g fill=\"#ffffff\"><circle cx=\"210\" cy=\"128\" r=\"26\"/><circle cx=\"238\" cy=\"112\" r=\"32\"/><circle cx=\"268\" cy=\"128\" r=\"24\"/><rect x=\"186\" y=\"128\" width=\"104\" height=\"24\" rx=\"12\"/></g>\n            <g fill=\"#ffffff\" opacity=\".16\"><rect x=\"10\" y=\"190\" width=\"52\" height=\"110\" rx=\"5\"/><rect x=\"72\" y=\"160\" width=\"60\" height=\"140\" rx=\"5\"/><rect x=\"140\" y=\"205\" width=\"44\" height=\"95\" rx=\"5\"/><rect x=\"380\" y=\"180\" width=\"56\" height=\"120\" rx=\"5\"/><rect x=\"444\" y=\"210\" width=\"40\" height=\"90\" rx=\"5\"/></g>\n            <rect y=\"296\" width=\"480\" height=\"64\" fill=\"#9e0f35\"/><rect y=\"296\" width=\"480\" height=\"8\" fill=\"#ffd9e2\"/>\n            <g transform=\"translate(250 296)\"><rect x=\"-80\" y=\"-112\" width=\"160\" height=\"106\" rx=\"9\" fill=\"#ffe8ee\"/><rect x=\"-72\" y=\"-104\" width=\"144\" height=\"90\" rx=\"5\" fill=\"#f7a8bd\"/><rect x=\"-58\" y=\"-90\" width=\"92\" height=\"7\" rx=\"3.5\" fill=\"#c41240\"/><rect x=\"-58\" y=\"-75\" width=\"68\" height=\"7\" rx=\"3.5\" fill=\"#c41240\"/><rect x=\"-58\" y=\"-60\" width=\"100\" height=\"7\" rx=\"3.5\" fill=\"#c41240\"/><circle cx=\"48\" cy=\"-36\" r=\"14\" fill=\"#ffffff\"/><path d=\"M41 -36l5 5 9-10\" fill=\"none\" stroke=\"#df1449\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-98 -5h196l-9 10h-178z\" fill=\"#ffffff\"/></g>\n            <g transform=\"translate(390 296)\"><rect x=\"-3\" y=\"-70\" width=\"6\" height=\"64\" fill=\"#ffe8ee\"/><path d=\"M-26 -60a26 26 0 0 1 52 0\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"-34\" y=\"-66\" width=\"14\" height=\"24\" rx=\"6\" fill=\"#ffd9e2\"/><rect x=\"20\" y=\"-66\" width=\"14\" height=\"24\" rx=\"6\" fill=\"#ffd9e2\"/></g>\n            <g transform=\"translate(120 296)\"><rect x=\"-14\" y=\"-34\" width=\"28\" height=\"34\" rx=\"5\" fill=\"#ffffff\"/><rect x=\"-14\" y=\"-24\" width=\"28\" height=\"6\" fill=\"#f7a8bd\"/></g></svg>";
+/* =================================================================
+   AFRIJOY ACADEMY DEMO: new home page, Back-To-Joy, EI films, quick checks
+   ================================================================= */
+state.btj = state.btj || {}; state.ei = state.ei || {}; state.take = state.take || {}; state.days = state.days || {};
+state.games = state.games || {}; state.noms = state.noms || []; state.groans = state.groans || {};
+const VTT_URLS = {};
+function vtt(id) { if (!VTT_URLS[id]) { try { VTT_URLS[id] = URL.createObjectURL(new Blob([VTT[id] || 'WEBVTT\n'], {type: 'text/vtt'})); } catch (e) { VTT_URLS[id] = ''; } } return VTT_URLS[id]; }
+const IMG = {t1: 'img/tier1.jpg', ei: 'img/ei-at-work.jpg', btj: 'img/back-to-joy.jpg'};
+const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+let lastXp = state.xp;
+const baseSave = save;
+save = function () { if (state.xp !== lastXp) { state.days[dayKey(new Date())] = true; lastXp = state.xp; } baseSave(); };
+
+function setNav(v) { document.querySelectorAll('.topnav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
+const baseGo = go;
+go = function (view, arg) {
+  window.scrollTo(0, 0);
+  if (view === 'home') { setNav('home'); return home(); }
+  if (view === 'courses') { setNav('courses'); return myCourses(); }
+  if (view === 'arena') { setNav('arena'); return arena(); }
+  if (view === 'joy') { setNav('joy'); home(); const j = document.getElementById('joy'); if (j) j.scrollIntoView(); return; }
+  if (view === 'btj') { setNav('courses'); return btjPath(); }
+  if (view === 'ei') { setNav('courses'); return eiPath(); }
+  setNav('courses'); return baseGo(view, arg);
+};
+
+/* Progress for the three courses in the demo. */
+function paths() {
+  const t1 = MODULES.filter(m => state.done[m.id]).length;
+  const bj = DATA.btj.days.filter(d => state.btj[d.day]).length;
+  const ei = DATA.ei.filter(e => state.ei[e.id]).length;
+  return [
+    {key: 't1', name: 'Tier 1 Agent', img: IMG.t1, view: "go('path')", done: t1, total: MODULES.length, unit: 'modules',
+      blurb: 'People skills plus first-line product support, with quizzes and a role-play.'},
+    {key: 'ei', name: 'Emotional Intelligence at Work', img: IMG.ei, view: "go('ei')", done: ei, total: 2, unit: 'sample modules',
+      blurb: 'Short animated films with a quick check after each. Two of the eight are in this demo.'},
+    {key: 'btj', name: 'Back-To-Joy', img: IMG.btj, view: "go('btj')", done: bj, total: DATA.btj.days.length, unit: 'sample days',
+      blurb: 'Optional and private: 30 short sessions at your own pace. Days 1 to 3 are in this demo.'},
+  ];
+}
+
+/* The next thing to do, in a sensible order: Back-To-Joy day 1, Tier 1, EI, then the rest. */
+function nextStep() {
+  const d1 = DATA.btj.days.find(d => !state.btj[d.day]);
+  const m = MODULES.find(x => !state.done[x.id]);
+  const e = DATA.ei.find(x => x.quiz && !state.ei[x.id]);
+  if (d1 && d1.day === 1) return {where: 'Back-To-Joy · Day 1', name: d1.title, go: `btjDay(1,0)`};
+  if (m) return {where: 'Tier 1 Agent · ' + m.code, name: m.title, go: `go('lesson','${m.id}')`};
+  if (e) return {where: 'Emotional Intelligence at Work', name: e.title, go: `eiModule('${e.id}')`};
+  if (d1) return {where: 'Back-To-Joy · Day ' + d1.day, name: d1.title, go: `btjDay(${d1.day},0)`};
+  return null;
+}
+
+function pathCard(p) {
+  const pct = Math.round(p.done / p.total * 100), started = p.done > 0, done = p.done === p.total;
+  return `<li><button class="pcard${done ? ' fin' : ''}" onclick="${p.view}">
+    <span class="pimg" style="background-image:url('${p.img}')"></span>
+    <span class="pbody"><span class="pstat">${done ? 'Completed' : started ? 'In progress' : 'Your pace'}</span>
+      <span class="pname">${p.name}</span><span class="psum">${p.blurb}</span>
+      ${started ? `<span class="pprog"><span class="hbar"><span style="width:${pct}%"></span></span><span>${p.done} of ${p.total}</span></span>`
+        : `<span class="pstart">Start when you're ready</span>`}</span></button></li>`;
+}
+
+function weekHTML() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let d = new Date(today); if (!state.days[dayKey(d)]) d.setDate(d.getDate() - 1);
+  let streak = 0; while (state.days[dayKey(d)]) { streak++; d.setDate(d.getDate() - 1); }
+  const mon = new Date(today); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+  const L = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], N = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const cells = L.map((l, i) => { const x = new Date(mon); x.setDate(mon.getDate() + i); const on = !!state.days[dayKey(x)], t = dayKey(x) === dayKey(today);
+    return `<li class="${on ? 'on' : ''}${t ? ' td' : ''}"><span class="dbox" aria-hidden="true"></span><span aria-hidden="true">${l}</span><span class="vh">${N[i]}: ${on ? 'learned' : 'no learning yet'}</span></li>`; }).join('');
+  return `<div class="streak"><span class="sn">${streak}</span><span class="small">day learning streak</span></div><ul class="days">${cells}</ul>`;
+}
+
+function home() {
+  setNav('home');
+  const now = new Date(), h = now.getHours();
+  const greet = h < 12 ? 'Good morning.' : h < 17 ? 'Good afternoon.' : 'Good evening.';
+  const wd = now.toLocaleDateString('en-ZA', {weekday: 'long'});
+  const P = paths(), total = P.reduce((a, p) => a + p.total, 0), done = P.reduce((a, p) => a + p.done, 0);
+  const pct = Math.round(done / total * 100), nx = nextStep();
+  const badges = Object.keys(state.games).length + Object.keys(state.done).length + Object.keys(state.btj).length + Object.keys(state.ei).length;
+  app.innerHTML = `
+  <section class="hero">
+    <div class="htext">
+      <div class="htop"><p class="kicker">${wd} · Your learning today</p><span class="xpchip">★ Level ${level()} · ${state.xp} XP</span></div>
+      <h1 class="htitle">${greet}</h1>
+      <p class="hmantra">Bring joy by being joy.</p>
+      ${nx ? `<div class="cont"><div class="ctext"><span class="small cl">Continue where you left off</span>
+        <span class="cwhere">${esc(nx.where)}</span><span class="cname">${esc(nx.name)}</span>
+        <span class="cbar"><span class="hbar light"><span style="width:${pct}%"></span></span><span>${pct}% of the demo</span></span></div>
+        <button class="cbtn" onclick="${nx.go}">Continue →</button></div>`
+      : `<div class="cont"><div class="ctext"><span class="cwhere">You've done everything in the demo. Lovely work.</span></div></div>`}
+    </div>
+    <div class="hart" aria-hidden="true">${HERO_SVG}</div>
+  </section>
+
+  <section class="today" aria-label="Today">
+    <div class="tcard"><div class="thead"><h2 class="h3">How's your weather?</h2><span class="small">Private to you</span></div>
+      <p class="small">A 10-second check-in before your shift. Nothing is saved.</p>
+      <div class="wx" role="radiogroup" aria-label="How's your weather?">
+        <button role="radio" aria-checked="false" data-w="0" onclick="wx(0)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b07a00" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><span>Sunny</span></button>
+        <button role="radio" aria-checked="false" data-w="1" onclick="wx(1)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg><span>Cloudy</span></button>
+        <button role="radio" aria-checked="false" data-w="2" onclick="wx(2)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 15z"/><path d="M12 15l-2 4h3l-2 3"/></svg><span>Stormy</span></button></div>
+      <p class="small" id="wxnote" role="status"></p></div>
+    <div class="tcard joke" id="jokeCard"></div>
+    <div class="tcard"><h2 class="h3">Your week</h2>${weekHTML()}<p class="small">Badges earned: <b>${badges}</b></p></div>
+  </section>
+
+  <section><div class="shead"><h2 class="h2">Your learning paths</h2><button class="link" onclick="go('courses')">See all courses</button></div>
+    <ul class="pgrid">${P.map(pathCard).join('')}
+      <li><div class="pcard locked"><svg class="lock" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="pname">Tier 2/3 Technician</span><span class="psum">Unlocks after Tier 1 Certified. Coming in phase 2.</span></div></li></ul></section>
+
+  <section><div class="shead"><h2 class="h2">Practice Arena</h2><button class="link" onclick="go('arena')">All games</button></div>
+    <ul class="ggrid">
+      <li><button class="gcard" onclick="replayMenu()"><span class="gi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-3"/></svg></span><span><b>Chat Replays</b><span class="small">Is the agent Good, Middle or Bad? Watch and decide.</span></span></button></li>
+      <li><button class="gcard" onclick="trustStart()"><span class="gi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>Keep the Trust</b><span class="small">Every reply moves Trust and Honesty. Shortcuts cost later.</span></span></button></li>
+      <li><button class="gcard" onclick="rapidStart()"><span class="gi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Say it or Don't</b><span class="small">Six seconds per phrase. Build your streak.</span></span></button></li></ul></section>
+
+  <section id="joy"><h2 class="h2">Joy corner</h2>
+    <div class="grid2">
+      <div class="card"><div class="rowh"><h3 style="margin:0">Joy Spotter</h3><button class="btn" onclick="nominateOpen()">Nominate someone</button></div>
+        <p class="small" style="margin:4px 0 12px">Caught a colleague being joyful? Nominate them. You both get XP, and the team Joy Jar fills up.</p>
+        <div class="jarrow"><div class="jar"><div class="jarfill" id="jarfill"></div><span class="jarlab" id="jarlab"></span></div>
+          <div><b>Team Joy Jar</b><div class="small" id="jartext"></div></div></div>
+        <div id="nomForm"></div><div id="nomList"></div></div>
+      <div class="card"><div class="rowh"><h3 style="margin:0">Thank-You Wall</h3><span class="tag grey">Sample</span></div>
+        <p class="small" style="margin:4px 0 12px">What clients say when someone leaves them lighter. Anonymised.</p>
+        <div class="wall" id="wall"></div></div>
+    </div></section>
+
+  <div class="note">This is an interactive demo of AfriJoy Academy, Afrihost's internal learning platform built on Moodle. Course content is for review by Support SMEs, Legal and the training team; client quotes, colleagues and jokes are samples. Your progress, answers and nominations stay in this browser only and are never sent anywhere. Films and their voices are AI-generated. <button class="reset" onclick="resetAll()">Start the demo again</button></div>`;
+  renderJoke(); renderWall(); renderJoy();
+}
+function resetAll() { state = {xp: 0, done: {}, best: {}, games: {}, noms: [], groans: {}, btj: {}, ei: {}, take: {}, days: {}}; lastXp = 0; save(); home(); }
+
+const WX = ['Lovely. Pass it on: bring joy by being joy.', 'Noted. A 60-second reset between tough calls can help.',
+  'Thanks for being honest. Take care of you today, and talk to your team lead if you need support.'];
+function wx(i) { document.querySelectorAll('.wx button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.w === i))); document.getElementById('wxnote').textContent = WX[i]; }
+
+function myCourses() {
+  app.innerHTML = `<h1>My courses</h1><p class="sub">Three courses are in this demo. In the live site these are Moodle courses with completion tracking, badges and Level Up XP.</p>
+    <ul class="pgrid wide">${paths().map(pathCard).join('')}</ul>`;
+}
+
+/* ---------------- Quick check engine: multiple choice, true/false, matching ---------------- */
+let QC = null;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function quickCheck(title, back, qs, onDone) { QC = {title, back, qs, i: 0, score: 0, onDone}; qcShow(); }
+function qcShow() {
+  const q = QC.qs[QC.i];
+  let body = '';
+  if (q.t === 'mc') body = q.opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o.o)}</button>`).join('');
+  if (q.t === 'tf') body = `<button class="opt" data-k="1">True</button><button class="opt" data-k="0">False</button>`;
+  if (q.t === 'match') { const rights = shuffle(q.pairs.map(p => p[1]));
+    body = q.pairs.map((p, k) => `<div class="mrow"><span>${esc(p[0])}</span><select class="field" data-k="${k}" aria-label="${esc(p[0])}"><option value="">Choose…</option>${rights.map(r => `<option>${esc(r)}</option>`).join('')}</select></div>`).join('')
+      + `<button class="btn" id="mcheck" style="margin-top:10px">Check</button>`; }
+  app.innerHTML = `<div class="lesson"><button class="back" onclick="${QC.back}">← Back</button>
+    <span class="tag">${esc(QC.title)} · question ${QC.i + 1} of ${QC.qs.length}</span>
+    <div class="card" style="margin-top:12px"><h2 style="margin-top:0">${esc(q.q)}</h2><div id="opts">${body}</div><div id="fb"></div></div>
+    <div class="nav"><span></span><button class="btn" id="nx" disabled>Next</button></div></div>`;
+  const fb = (ok, text) => { if (ok) QC.score++; document.getElementById('fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'no'}"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(text)}${q.g ? `<div class="small" style="margin-top:6px">${esc(q.g)}</div>` : ''}</div>`;
+    const nx = document.getElementById('nx'); nx.disabled = false; nx.textContent = QC.i < QC.qs.length - 1 ? 'Next' : 'See result';
+    nx.onclick = () => { QC.i++; QC.i < QC.qs.length ? qcShow() : qcEnd(); }; };
+  if (q.t === 'mc' || q.t === 'tf') document.querySelectorAll('#opts .opt').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k; document.querySelectorAll('#opts .opt').forEach(x => x.disabled = true);
+    if (q.t === 'mc') { const o = q.opts[k]; b.classList.add(o.ok ? 'right' : 'wrong'); document.querySelectorAll('#opts .opt').forEach(x => { if (q.opts[+x.dataset.k].ok) x.classList.add('right'); }); fb(o.ok, o.fb); }
+    else { const ok = (k === 1) === q.a; b.classList.add(ok ? 'right' : 'wrong'); fb(ok, ok ? q.right : q.wrong); } });
+  if (q.t === 'match') document.getElementById('mcheck').onclick = e => {
+    const sels = [...document.querySelectorAll('#opts select')]; if (sels.some(s => !s.value)) { document.getElementById('fb').innerHTML = '<div class="feedback no">Choose a match for every row first.</div>'; return; }
+    let right = 0; sels.forEach(s => { const ok = s.value === q.pairs[+s.dataset.k][1]; right += ok; s.classList.add(ok ? 'mok' : 'mno'); s.disabled = true; });
+    e.target.remove(); fb(right === sels.length, right === sels.length ? 'Every match is right.' : `${right} of ${sels.length} matched. The right pairs: ` + q.pairs.map(p => p[0] + ' → ' + p[1]).join('; ') + '.'); };
+}
+function qcEnd() {
+  const n = QC.qs.length, s = QC.score, full = s === n;
+  const xp = QC.onDone(s, n);
+  app.innerHTML = `<div class="lesson"><div class="card" style="text-align:center">
+    <span class="tag ${full ? 'good' : 'grey'}">${full ? 'Congratulations!' : 'Nearly there'}</span><div class="score">${s} / ${n}</div>
+    <p>${full ? 'Full marks. Lovely work.' : 'Have another go: you can try as often as you like.'}</p><p class="small">${xp ? `+${xp} XP` : ''}</p></div>
+    <div class="nav"><button class="btn ghost" onclick="quickCheck(QC.title,QC.back,QC.qs,QC.onDone)">Try again</button><button class="btn" onclick="${QC.back}">Continue</button></div></div>`;
+  if (full) burst(innerWidth / 2, 220, ['🎉', '✨', '⭐']);
+}
+
+/* ---------------- Back-To-Joy ---------------- */
+function btjPath() {
+  const B = DATA.btj, done = B.days.filter(d => state.btj[d.day]).length;
+  app.innerHTML = `<button class="back" onclick="go('home')">← Home</button>
+    <div class="cbanner" style="background-image:linear-gradient(100deg,rgba(223,20,73,.94) 30%,rgba(196,18,64,.7)),url('${IMG.btj}')">
+      <span class="tag light">Optional · private · your pace</span><h1>${esc(B.title)}</h1><p>${esc(B.tagline)}</p></div>
+    <h2>Days 1 to 3 · ${esc(B.phase)}</h2>
+    <div class="grid">${B.days.map((d, k) => { const open = k === 0 || state.btj[B.days[k - 1].day], ok = state.btj[d.day];
+      return `<button class="card module" ${open ? `onclick="btjDay(${d.day},0)"` : 'disabled'}>
+        <span class="icon ${ok ? 'done' : ''}">${ok ? '✓' : open ? d.day : '🔒'}</span>
+        <span><h3>Day ${d.day} · ${esc(d.title)}</h3><span class="small">${esc(d.goal)}</span><br><span class="small">${d.minutes} min${open ? '' : ' · opens when Day ' + (d.day - 1) + ' is done'}</span></span></button>`; }).join('')}</div>
+    ${done === B.days.length ? `<div class="card phase"><b>🌱 Phase complete: ${esc(B.phase)}.</b> You've set your focus and your two goals. In the live site the next phase, Small wins, opens now, and finishing all 30 days earns the Back to Joy badge.</div>` : ''}
+    <p class="small" style="margin-top:18px">Each day: watch a short film, read one or two cards, try a small activity, give your take, then a quick check. A day opens when the one before is done. Days 4 to 30 are in the live site.</p>`;
+}
+const STEPS = ['Watch', 'Read', 'Your take', 'Quick check'];
+function btjDay(n, step) {
+  window.scrollTo(0, 0);
+  const d = DATA.btj.days.find(x => x.day === n);
+  const tabs = `<div class="tabs">${STEPS.map((s, k) => `<span class="${k === step ? 'on' : k < step ? 'past' : ''}">${k + 1}. ${s}</span>`).join('')}</div>`;
+  const head = `<div class="lesson"><button class="back" onclick="go('btj')">← Back-To-Joy</button><span class="tag">Day ${n} · ${d.minutes} min</span>
+    <h1 style="margin-top:6px">${esc(d.title)}</h1><p class="sub">${esc(d.goal)}</p>${tabs}`;
+  if (step === 0) app.innerHTML = head + `<div class="card"><video controls playsinline preload="metadata" src="films/${d.film}.mp4"><track kind="captions" src="${vtt(d.film)}" srclang="en" label="English" default></video>
+      <p class="small" style="margin:8px 0 0">Under a minute, with captions. Narration voice is AI-generated.</p></div>
+    <div class="nav"><span></span><button class="btn" onclick="btjDay(${n},1)">Next: Read</button></div></div>`;
+  if (step === 1) app.innerHTML = head + d.cards.map(c => `<div class="card" style="margin-bottom:12px"><h2 style="margin-top:0">${esc(c.h)}</h2>${c.body}</div>`).join('')
+    + `<div class="card act"><b>Your activity</b><p style="margin:6px 0 0">${esc(d.activity)}</p></div>
+    <div class="nav"><button class="btn ghost" onclick="btjDay(${n},0)">Back</button><button class="btn" onclick="btjDay(${n},2)">Next: Your take</button></div></div>`;
+  if (step === 2) { app.innerHTML = head + `<div class="card"><p class="small" style="margin-top:0">🔒 Only you see your answer. The training team sees anonymous totals, never names.</p>
+      <h2 style="margin-top:0">${esc(d.take.q)}</h2><div id="take">${DATA.btj.options.map(o => `<button class="opt" onclick="takeAns(${n},'${o.key}')">${esc(o.label)}</button>`).join('')}</div><div id="takefb"></div></div>
+    <div class="nav"><button class="btn ghost" onclick="btjDay(${n},1)">Back</button><button class="btn" id="tnext" onclick="btjDay(${n},3)" ${state.take[n] ? '' : 'disabled'}>Next: Quick check</button></div></div>`;
+    if (state.take[n]) takeAns(n, state.take[n].a, true); }
+  if (step === 3) quickCheck(`Day ${n} quick check`, `go('btj')`, d.quiz, (s, t) => {
+    if (s < t) return 0; const first = !state.btj[n]; state.btj[n] = true; if (first) { state.xp += 30; } save(); return first ? 30 : 0; });
+}
+function takeAns(n, key, restoring) {
+  const d = DATA.btj.days.find(x => x.day === n);
+  state.take[n] = state.take[n] && state.take[n].a === key ? state.take[n] : {a: key}; if (!restoring) save();
+  document.querySelectorAll('#take .opt').forEach((b, k) => { b.classList.toggle('picked', DATA.btj.options[k].key === key); });
+  const fb = document.getElementById('takefb'); document.getElementById('tnext').disabled = false;
+  if (key === 'agree') fb.innerHTML = `<div class="feedback ok">Thanks. Your answer is saved privately.</div>`;
+  if (key === 'unclear') fb.innerHTML = `<div class="feedback info"><b>Here's another way to look at it.</b> ${esc(d.take.unclear)}
+    <div style="margin-top:10px"><b>Clearer now?</b> <button class="btn sm" onclick="takeClear(${n},1)">Yes</button> <button class="btn sm ghost" onclick="takeClear(${n},0)">Still unclear</button></div><div id="clearfb"></div></div>`;
+  if (key === 'disagree') fb.innerHTML = `<div class="feedback info"><b>That's fine. Tell us more if you like.</b> ${esc(d.take.disagree)}
+    <label class="small" for="why" style="display:block;margin-top:8px">Your comment (optional, private)</label><textarea class="field" id="why" maxlength="1000" rows="3">${esc(state.take[n].c || '')}</textarea>
+    <button class="btn sm" onclick="state.take[${n}].c=document.getElementById('why').value;save();this.textContent='Saved'">Save comment</button></div>`;
+}
+function takeClear(n, yes) { state.take[n].clearer = !!yes; save();
+  document.getElementById('clearfb').innerHTML = `<p class="small" style="margin:8px 0 0">${yes ? 'Glad that helped.' : 'Thanks for saying so. Anonymous totals like this help the training team rewrite the day.'}</p>`; }
+
+/* ---------------- Emotional Intelligence at Work ---------------- */
+function eiPath() {
+  app.innerHTML = `<button class="back" onclick="go('home')">← Home</button>
+    <div class="cbanner" style="background-image:linear-gradient(100deg,rgba(223,20,73,.94) 30%,rgba(196,18,64,.7)),url('${IMG.ei}')">
+      <span class="tag light">8 modules · film + quick check</span><h1>Emotional Intelligence at Work</h1><p>Short animated films on emotional intelligence for Support, each followed by a quick check.</p></div>
+    <div class="grid" style="margin-top:20px">${DATA.ei.map((e, k) => { const live = !!e.quiz, ok = state.ei[e.id];
+      return `<button class="card module" ${live ? `onclick="eiModule('${e.id}')"` : 'disabled'}><span class="icon ${ok ? 'done' : ''}">${ok ? '✓' : 'EI' + k}</span>
+        <span><h3>${esc(e.title)}</h3><span class="small">${live ? 'Film and quick check in this demo' : 'In the live site'}</span></span></button>`; }).join('')}</div>`;
+}
+function eiModule(id) {
+  window.scrollTo(0, 0);
+  const e = DATA.ei.find(x => x.id === id);
+  app.innerHTML = `<div class="lesson"><button class="back" onclick="go('ei')">← Emotional Intelligence at Work</button><span class="tag">${id.toUpperCase()}</span>
+    <h1 style="margin-top:6px">${esc(e.title)}</h1>
+    <div class="card"><video controls playsinline preload="metadata" src="films/${id}.mp4"><track kind="captions" src="${vtt(id)}" srclang="en" label="English" default></video>
+    <p class="small" style="margin:8px 0 0">With captions. Narration voice is AI-generated.</p></div>
+    <div class="nav"><span></span><button class="btn" onclick="eiQuiz('${id}')">Quick check</button></div></div>`;
+}
+function eiQuiz(id) { const e = DATA.ei.find(x => x.id === id);
+  quickCheck(e.title + ' quick check', `go('ei')`, e.quiz, (s, t) => { if (s < t) return 0; const first = !state.ei[id]; state.ei[id] = true; if (first) state.xp += 25; save(); return first ? 25 : 0; }); }
+
+renderXP(); go('home');
+</script>
+
+</body>
+</html>
