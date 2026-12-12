@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f6f7f9; --card:#ffffff; --ink:#14181f; --muted:#5b6473; --line:#e3e6eb; --brand:#df1449; --brand-soft:#fde8ee; --good:#1a7f4b; --good-soft:#e4f4ea; --bad:#b42318; --bad-soft:#fdeceb; --warn:#9a6700; --warn-soft:#fff4d6; --thread:#ece5dd; --msgc:#fff; --msgc-ink:#111; --msga:#d9fdd3; --msga-ink:#111; --radius:12px;}
-@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#0f1216; --card:#171b21; --ink:#e8ebef; --muted:#9aa3b0; --line:#2a3039; --brand:#ff6b8b; --brand-soft:#3a1520; --good:#4cc38a; --good-soft:#12291d; --bad:#ff7b6e; --bad-soft:#341815; --warn:#e3b341; --warn-soft:#2e2510; --thread:#0d1418; --msgc:#202c33; --msgc-ink:#e9edef; --msga:#005c4b; --msga-ink:#e9edef;}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1216; --card:#171b21; --ink:#e8ebef; --muted:#9aa3b0; --line:#2a3039; --brand:#ff6b8b; --brand-soft:#3a1520; --good:#4cc38a; --good-soft:#12291d; --bad:#ff7b6e; --bad-soft:#341815; --warn:#e3b341; --warn-soft:#2e2510; --thread:#0d1418; --msgc:#202c33; --msgc-ink:#e9edef; --msga:#005c4b; --msga-ink:#e9edef;}
+:root{color-scheme:light dark;--bg:#f3f4f8; --card:#ffffff; --ink:#1d1d1f; --muted:#5b6070; --line:#e6e8ef; --brand:#111114; --brand-soft:#efecff; --on-brand:#fff; --good:#1a7f4b; --good-soft:#e4f4ea; --bad:#b42318; --bad-soft:#fdeceb; --warn:#9a6700; --warn-soft:#fff4d6; --thread:#ece5dd; --msgc:#fff; --msgc-ink:#111; --msga:#d9fdd3; --msga-ink:#111; --radius:12px;}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#0f0e14; --card:#1b1924; --ink:#ecebf2; --muted:#a7a4b8; --line:#2e2b3b; --brand:#a18cff; --brand-soft:#2a2343; --on-brand:#111114; --good:#4cc38a; --good-soft:#12291d; --bad:#ff7b6e; --bad-soft:#341815; --warn:#e3b341; --warn-soft:#2e2510; --thread:#0d1418; --msgc:#202c33; --msgc-ink:#e9edef; --msga:#005c4b; --msga-ink:#e9edef;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f0e14; --card:#1b1924; --ink:#ecebf2; --muted:#a7a4b8; --line:#2e2b3b; --brand:#a18cff; --brand-soft:#2a2343; --on-brand:#111114; --good:#4cc38a; --good-soft:#12291d; --bad:#ff7b6e; --bad-soft:#341815; --warn:#e3b341; --warn-soft:#2e2510; --thread:#0d1418; --msgc:#202c33; --msgc-ink:#e9edef; --msga:#005c4b; --msga-ink:#e9edef;}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
@@ -258,13 +258,130 @@ select.field{margin:0}
 .field.mno{border-color:var(--bad);background:var(--bad-soft)}
 .module:disabled{opacity:.55;cursor:not-allowed}
 @media (max-width:640px){.htext{padding:24px 20px}.mrow{grid-template-columns:1fr}.hart{min-height:160px}.tcard{padding:18px}}
+/* ---- Space theme, matching the live site (THEME.md colour rules) ---- */
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-700.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(fonts/poppins-800.woff2) format('woff2')}
+:root{--radius:22px;--grad:linear-gradient(135deg,#f97b2a 30%,#ed2f00 70%);--galaxy:radial-gradient(ellipse at 75% 15%,#584294 0%,#1d002f 60%);--warm:linear-gradient(160deg,#9db3e7 0%,#394676 100%);--head:Poppins,Inter,system-ui,sans-serif}
+body{background-attachment:fixed}
+:root[data-theme=light] body{background-image:url(img/space/page-stars.webp);background-size:cover}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) body{background-image:url(img/space/page-stars.webp);background-size:cover}}
+h1,h2,h3,.htitle,.h2,.h3,.pname,.logo,.score,.gcard b,.phrase,.stars+h2{font-family:var(--head)}
+h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+h2,.h2{font-weight:700}.h2{font-size:22px}
+.card,.tcard,.pcard,.gcard{border:0;border-radius:var(--radius)}
+.module,.game,.pcard,.gcard{transition:transform .15s,box-shadow .15s}
+.card.module:hover:not(:disabled),.card.game:hover,button.pcard:hover,.gcard:hover{border-color:transparent;box-shadow:0 10px 24px rgba(17,17,20,.08);transform:translateY(-2px)}
+.btn{border-radius:50rem;min-height:44px;padding:10px 22px;color:var(--on-brand)}
+.btn.ghost{border:1.5px solid var(--line)}
+.btn.sm{min-height:34px}
+.opt{border-radius:14px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.pstart{border-radius:50rem;color:var(--on-brand);padding:10px 16px}
+.acr strong,.tabs .on{color:var(--on-brand)}
+.tip,.feedback,.client,.event,.say div,.nom,.wall .q{border-radius:14px}
+.phone{border:0;border-radius:28px}
+.xpbar i,.hbar>span,.days .on .dbox,.jarfill{background:var(--grad)}
+.tag.light{color:#111114}
+.link{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.gcard .gi{background:var(--brand);color:var(--on-brand)}
+/* Icon rail */
+.rail{position:fixed;z-index:10;display:flex;align-items:center;background:#111114}
+.rmark{flex:none;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:var(--grad);color:#fff;font:800 15px var(--head);padding:0}
+.rail .topnav{display:flex;gap:12px}
+.rail .topnav button{display:grid;place-items:center;width:64px;height:52px;min-height:0;padding:0;border-radius:16px;background:none;color:#fff}
+.rail .topnav button:hover{background:rgba(255,255,255,.14);color:#fff}
+.rail .topnav button.on{background:#fff;color:#111114}
+.rail button:focus-visible{outline:2px solid #a18cff;outline-offset:2px}
+header{background:var(--bg);border-bottom:0}
+header .logo .mark{border-radius:50%;background:var(--grad)}
+.xp{background:var(--card);border-radius:50rem;padding:8px 16px}
+@media (min-width:900px){
+  body{padding-left:136px}
+  .rail{top:24px;bottom:24px;left:24px;width:88px;flex-direction:column;padding:20px 0;border-radius:28px}
+  .rmark{margin-bottom:28px}
+  .rail .topnav{flex-direction:column}
+  header .logo .mark{display:none}
+  header .bar{padding-top:24px}
+}
+@media (max-width:899.98px){
+  .rail{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));height:64px;padding:0 8px;border-radius:22px}
+  .rmark{display:none}
+  .rail .topnav{flex:1;justify-content:space-around;gap:4px}
+  .rail .topnav button{width:58px;height:48px}
+  body{padding-bottom:96px}
+}
+/* Greeting card with the astronaut */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;padding:10px;border-radius:28px;background:var(--card);color:var(--ink);overflow:visible}
+.htext{display:block;align-self:center;padding:28px 20px 28px 28px}
+.kicker{margin:0 0 10px;color:var(--muted);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+.htitle{margin:0 0 16px;color:var(--ink);font-family:var(--head);font-size:clamp(32px,4.2vw,44px);font-weight:800;letter-spacing:-.02em}
+.hwel{margin:0 0 12px;font-size:17px;line-height:1.6}
+.hero .cbar{margin:0 0 18px;color:var(--muted)}
+.hmantra{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-family:var(--head);font-size:17px;font-weight:700}
+.hmantra::before{content:"";flex:none;width:28px;height:6px;border-radius:9px;background:var(--grad)}
+.btn.cbtn{background:var(--brand);color:var(--on-brand);border-radius:50rem;padding:12px 26px}
+.btn.cbtn:hover{background:var(--brand);color:var(--on-brand);opacity:.88}
+.hart{position:relative;min-height:296px;overflow:hidden;border-radius:var(--radius);background:var(--warm)}
+.hart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+/* Featured path: black, as on the live Dashboard */
+.pcard.feat{background:#111114;color:#fff}
+.pcard.feat .psum{color:#c8c8d2}
+.pcard.feat .pstat{color:#d2a054}
+.pcard.feat .hbar{background:#3a3a44}
+.pcard.feat .hbar>span{background:#a18cff}
+.pcard.feat .pstart{background:#fff;color:#111114}
+.pcard.locked{border:2px dashed var(--line);background:transparent}
+/* Joy corner: the galaxy */
+#joy{position:relative;overflow:hidden;padding:28px;border-radius:28px;background:var(--galaxy);color:#fff}
+.joyhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.joyhead img{flex:none;width:112px;height:auto}
+.jk{margin:0 0 6px;color:#d2a054;font:700 13px var(--head);letter-spacing:.18em;text-transform:uppercase}
+#joy .h2{margin:0;color:#fff;font-size:clamp(24px,3vw,32px)}
+#joy .card{color:var(--ink)}
+/* Idea Lab */
+.ihero,.ideacard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:30px;border-radius:28px;background:#111114;color:#fff}
+.ihero{margin-bottom:26px}
+.ihero h1,.ideacard h2{color:#fff;margin:0 0 10px}
+.ihero h1{font-size:clamp(30px,4vw,42px)}
+.ihero p:not(.jk),.ideacard p:not(.jk){max-width:38rem;margin:0 0 18px;color:#d6d6de}
+.ihero img{width:180px}.ideacard img{width:130px}
+.btn.ilight{background:#fff;color:#111114}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:start}
+.ilist,.chart{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.icard{display:flex;flex-direction:column;gap:6px;width:100%;padding:18px;border:0;border-radius:var(--radius);background:var(--card);color:var(--ink);text-align:left;transition:transform .15s}
+.icard:hover{transform:translateY(-2px)}
+.crow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:var(--radius);background:var(--card)}
+.cpos{font:800 28px var(--head);text-align:center}
+.cbody{display:flex;flex-direction:column;gap:3px}
+.cside{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.chip{display:inline-block;padding:2px 9px;border-radius:50rem;font-size:12px;font-weight:700}
+.mv-new{background:var(--brand);color:var(--on-brand)}.mv-up{background:var(--good-soft);color:var(--good)}.mv-down{background:var(--bad-soft);color:var(--bad)}.mv-same{background:var(--line);color:var(--muted)}
+.aw-Platinum{background:#e6e4f2;color:#111114}.aw-Gold{background:#d2a054;color:#111114}.aw-Silver{background:#cfd3dc;color:#111114}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:20px;align-items:start}
+.proj textarea.field{resize:vertical}
+.aibtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.aiout{margin:6px 0;white-space:pre-wrap}
+.person{display:flex;align-items:center;gap:10px;margin:8px 0}
+.av2{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#a18cff;color:#111114;font-size:12px;font-weight:700}
+.note2{margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:14px;white-space:pre-wrap}
+@media (max-width:900px){.igrid,.proj{grid-template-columns:1fr}}
+@media (max-width:560px){.ihero,.ideacard{grid-template-columns:1fr;padding:22px}.ihero img,.ideacard img{width:110px}.crow{grid-template-columns:30px minmax(0,1fr);}.cside{grid-column:2;flex-direction:row;align-items:center}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hart{min-height:220px}.htext{padding:22px 18px}#joy{padding:20px}.joyhead img{width:84px}}
 </style>
 </head>
 <body>
 
+<nav class="rail" aria-label="Main"><button class="rmark" onclick="go('home')" aria-label="AfriJoy Academy home">AJ</button>
+  <div class="topnav">
+    <button data-v="home" onclick="go('home')" aria-label="Home" title="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+    <button data-v="courses" onclick="go('courses')" aria-label="My courses" title="My courses"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></button>
+    <button data-v="arena" onclick="go('arena')" aria-label="Practice Arena" title="Practice Arena"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><path d="M15.5 11.5h.01M18 14h.01"/></svg></button>
+    <button data-v="joy" onclick="go('joy')" aria-label="Joy corner" title="Joy corner"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 0 0 8 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button>
+    <button data-v="ideas" onclick="go('ideas')" aria-label="Idea Lab" title="Idea Lab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button>
+  </div></nav>
 <header><div class="bar">
   <button class="logo" onclick="go('home')"><span class="mark">AJ</span>AfriJoy Academy</button>
-  <nav class="topnav" aria-label="Main"><button data-v="home" onclick="go('home')">Home</button><button data-v="courses" onclick="go('courses')">My courses</button><button data-v="arena" onclick="go('arena')">Practice Arena</button><button data-v="joy" onclick="go('joy')">Joy corner</button></nav>
   <span class="spacer"></span>
   <div class="xp"><span>Level <b id="lvl">1</b></span><div class="xpbar"><i id="xpfill"></i></div><span><b id="xpn">0</b> XP</span></div>
 </div></header>
@@ -905,6 +1022,7 @@ go = function (view, arg) {
   if (view === 'home') { setNav('home'); return home(); }
   if (view === 'courses') { setNav('courses'); return myCourses(); }
   if (view === 'arena') { setNav('arena'); return arena(); }
+  if (view === 'ideas') { setNav('ideas'); return ideas(); }
   if (view === 'joy') { setNav('joy'); home(); const j = document.getElementById('joy'); if (j) j.scrollIntoView(); return; }
   if (view === 'btj') { setNav('courses'); return btjPath(); }
   if (view === 'ei') { setNav('courses'); return eiPath(); }
@@ -938,9 +1056,9 @@ function nextStep() {
   return null;
 }
 
-function pathCard(p) {
+function pathCard(p, i) {
   const pct = Math.round(p.done / p.total * 100), started = p.done > 0, done = p.done === p.total;
-  return `<li><button class="pcard${done ? ' fin' : ''}" onclick="${p.view}">
+  return `<li><button class="pcard${done ? ' fin' : ''}${i === 0 ? ' feat' : ''}" onclick="${p.view}">
     <span class="pimg" style="background-image:url('${p.img}')"></span>
     <span class="pbody"><span class="pstat">${done ? 'Completed' : started ? 'In progress' : 'Your pace'}</span>
       <span class="pname">${p.name}</span><span class="psum">${p.blurb}</span>
@@ -970,16 +1088,15 @@ function home() {
   app.innerHTML = `
   <section class="hero">
     <div class="htext">
-      <div class="htop"><p class="kicker">${wd} · Your learning today</p><span class="xpchip">★ Level ${level()} · ${state.xp} XP</span></div>
+      <p class="kicker">${wd} · Level ${level()} · ${state.xp} XP</p>
       <h1 class="htitle">${greet}</h1>
+      ${nx ? `<p class="hwel">Welcome back. Next up: <b>${esc(nx.name)}</b> <span class="small">(${esc(nx.where)})</span></p>
+        <div class="cbar"><span class="hbar"><span style="width:${pct}%"></span></span><span>${pct}% of the demo</span></div>`
+      : `<p class="hwel">You've done everything in the demo. Lovely work.</p>`}
       <p class="hmantra">Bring joy by being joy.</p>
-      ${nx ? `<div class="cont"><div class="ctext"><span class="small cl">Continue where you left off</span>
-        <span class="cwhere">${esc(nx.where)}</span><span class="cname">${esc(nx.name)}</span>
-        <span class="cbar"><span class="hbar light"><span style="width:${pct}%"></span></span><span>${pct}% of the demo</span></span></div>
-        <button class="cbtn" onclick="${nx.go}">Continue →</button></div>`
-      : `<div class="cont"><div class="ctext"><span class="cwhere">You've done everything in the demo. Lovely work.</span></div></div>`}
+      ${nx ? `<button class="btn cbtn" onclick="${nx.go}">Continue learning</button>` : ''}
     </div>
-    <div class="hart" aria-hidden="true">${HERO_SVG}</div>
+    <div class="hart" aria-hidden="true"><img src="img/space/hero-astronaut.webp" alt=""></div>
   </section>
 
   <section class="today" aria-label="Today">
@@ -1004,7 +1121,9 @@ function home() {
       <li><button class="gcard" onclick="trustStart()"><span class="gi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>Keep the Trust</b><span class="small">Every reply moves Trust and Honesty. Shortcuts cost later.</span></span></button></li>
       <li><button class="gcard" onclick="rapidStart()"><span class="gi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Say it or Don't</b><span class="small">Six seconds per phrase. Build your streak.</span></span></button></li></ul></section>
 
-  <section id="joy"><h2 class="h2">Joy corner</h2>
+  <section class="ideacard"><div><p class="jk">Idea Lab</p><h2 class="h2">Bring your ideas to life</h2><p>Start a project, let the AI helper think with you, invite colleagues to build it, and vote for the best ideas on the chart.</p><button class="btn ilight" onclick="go('ideas')">Open Idea Lab</button></div><img src="img/space/astronaut-star.webp" alt=""></section>
+
+  <section id="joy"><div class="joyhead"><div><p class="jk">Joy corner</p><h2 class="h2">Bring joy by being joy.</h2></div><img src="img/space/astronaut-waving.webp" alt=""></div>
     <div class="grid2">
       <div class="card"><div class="rowh"><h3 style="margin:0">Joy Spotter</h3><button class="btn" onclick="nominateOpen()">Nominate someone</button></div>
         <p class="small" style="margin:4px 0 12px">Caught a colleague being joyful? Nominate them. You both get XP, and the team Joy Jar fills up.</p>
@@ -1072,7 +1191,7 @@ function qcEnd() {
 function btjPath() {
   const B = DATA.btj, done = B.days.filter(d => state.btj[d.day]).length;
   app.innerHTML = `<button class="back" onclick="go('home')">← Home</button>
-    <div class="cbanner" style="background-image:linear-gradient(100deg,rgba(223,20,73,.94) 30%,rgba(196,18,64,.7)),url('${IMG.btj}')">
+    <div class="cbanner" style="background-image:linear-gradient(100deg,rgba(29,0,47,.94) 35%,rgba(88,66,148,.72)),url('${IMG.btj}')">
       <span class="tag light">Optional · private · your pace</span><h1>${esc(B.title)}</h1><p>${esc(B.tagline)}</p></div>
     <h2>Days 1 to 3 · ${esc(B.phase)}</h2>
     <div class="grid">${B.days.map((d, k) => { const open = k === 0 || state.btj[B.days[k - 1].day], ok = state.btj[d.day];
@@ -1120,7 +1239,7 @@ function takeClear(n, yes) { state.take[n].clearer = !!yes; save();
 /* ---------------- Emotional Intelligence at Work ---------------- */
 function eiPath() {
   app.innerHTML = `<button class="back" onclick="go('home')">← Home</button>
-    <div class="cbanner" style="background-image:linear-gradient(100deg,rgba(223,20,73,.94) 30%,rgba(196,18,64,.7)),url('${IMG.ei}')">
+    <div class="cbanner" style="background-image:linear-gradient(100deg,rgba(29,0,47,.94) 35%,rgba(88,66,148,.72)),url('${IMG.ei}')">
       <span class="tag light">8 modules · film + quick check</span><h1>Emotional Intelligence at Work</h1><p>Short animated films on emotional intelligence for Support, each followed by a quick check.</p></div>
     <div class="grid" style="margin-top:20px">${DATA.ei.map((e, k) => { const live = !!e.quiz, ok = state.ei[e.id];
       return `<button class="card module" ${live ? `onclick="eiModule('${e.id}')"` : 'disabled'}><span class="icon ${ok ? 'done' : ''}">${ok ? '✓' : 'EI' + k}</span>
@@ -1137,6 +1256,131 @@ function eiModule(id) {
 }
 function eiQuiz(id) { const e = DATA.ei.find(x => x.id === id);
   quickCheck(e.title + ' quick check', `go('ei')`, e.quiz, (s, t) => { if (s < t) return 0; const first = !state.ei[id]; state.ei[id] = true; if (first) state.xp += 25; save(); return first ? 25 : 0; }); }
+
+/* ---------------- Idea Lab ---------------- */
+const IDEA_MAX_CO = 5, AI_LIMIT = 20;
+const IDEA_AWARDS = [['Platinum', 50], ['Gold', 25], ['Silver', 10]];
+const ideaAward = v => { const a = IDEA_AWARDS.find(x => v >= x[1]); return a ? a[0] : ''; };
+const IDEA_CHART = [
+  {id: 'c1', title: 'One-message outage update', by: 'Lerato N.', votes: 54, last: 2, co: 4, blurb: 'A WhatsApp template with the fault, no guessed repair time and the next update time, all in one message.'},
+  {id: 'c2', title: 'Callback reminder board', by: 'Bongani S.', votes: 31, last: 1, co: 3, blurb: 'A shared board so every promised follow-up has an owner and a time.'},
+  {id: 'c3', title: 'ONT lights picture guide', by: 'Ayesha K.', votes: 27, last: 5, co: 2, blurb: 'A photo of each ONT model with what every light means, for clients and new agents.'},
+  {id: 'c4', title: '60-second reset card', by: 'Ruan P.', votes: 18, last: 3, co: 1, blurb: 'A short breathing card for the minute after a tough call.'},
+  {id: 'c5', title: 'Plain-words billing explainer', by: 'Naledi T.', votes: 9, last: null, co: 2, blurb: 'Pro-rata charges and notice periods explained without jargon, with example invoices.'}
+];
+const SECTIONS = [['problem', 'The problem'], ['plan', 'The plan'], ['draft', 'The draft']];
+const AI_TASKS = [
+  {b: 'Describe the problem', to: 'problem', f: t => `"${t}" tackles a problem agents meet several times a shift: the same answer is worked out or typed from scratch each time. Calls run longer, and clients can get different answers from different agents. It matters because quick, consistent answers build trust and leave more time for the hard calls.`},
+  {b: 'Suggest a plan', to: 'plan', f: t => `1. Write a first version of "${t}" with your co-creators.\n2. Try it on your own shift for one week.\n3. Count how often you used it and roughly how much time it saved.\n4. Ask two colleagues outside the project to try it and give feedback.\n5. Share the results with your team lead.\nIt works if calls get shorter or follow-ups stop slipping, and the people who tried it want to keep it.`},
+  {b: 'Write a first draft', to: 'draft', f: t => `First draft for "${t}":\n1. Check the network status page and the client's account.\n2. Say plainly what you know, and what you don't know yet.\n3. Offer one useful thing the client can do now.\n4. Agree a specific time for the next update.\n5. Write the ticket note before you move on.`},
+  {b: 'Spot risks', to: 'plan', f: t => `Things to check for "${t}":\n• Privacy: keep client details out of any shared template or board.\n• Extra work: if it adds steps, agents will skip it. Keep it under a minute.\n• Client impact: test the wording on a few real situations before rolling it out.\n• Accuracy: name one owner who keeps it up to date.`},
+  {b: 'Summarise for a lead', to: 'notes', f: t => `For your team lead:\n• Problem: agents rebuild the same answer on many calls.\n• Idea: "${t}".\n• Benefit: shorter calls and more consistent answers.\n• What's needed: one week to try it on a shift.\n• Next step: a 10-minute slot in the team huddle.`}
+];
+const initials = n => n.split(/\s+/).map(x => x[0] || '').join('').slice(0, 2).toUpperCase();
+function ideaInit() { state.ideas = state.ideas || []; state.ideaVotes = state.ideaVotes || {}; state.aiUsed = state.aiUsed || {}; }
+function ideaGet(id) { ideaInit(); return state.ideas.find(p => p.id === id); }
+function mask(t) { let n = 0; t = t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, () => (n++, '[email]')).replace(/\+?\d[\d\s-]{6,}\d/g, () => (n++, '[number]')); return [t, n]; }
+function chartRows() {
+  ideaInit();
+  return IDEA_CHART.map(s => ({...s, votes: s.votes + (state.ideaVotes[s.id] ? 1 : 0), mine: false}))
+    .concat(state.ideas.filter(p => p.charted).map(p => ({id: p.id, title: p.title, by: 'You', votes: p.votes || 0, last: null, co: p.co.length, blurb: (p.problem || '').slice(0, 140), mine: true})))
+    .sort((a, b) => b.votes - a.votes);
+}
+function moveChip(r, pos) {
+  if (r.last == null) return '<span class="chip mv-new">NEW</span>';
+  if (r.last > pos) return `<span class="chip mv-up">▲ Up from ${r.last}</span>`;
+  if (r.last < pos) return `<span class="chip mv-down">▼ Down from ${r.last}</span>`;
+  return '<span class="chip mv-same">Same as last week</span>';
+}
+function chartHTML() {
+  return `<ol class="chart">${chartRows().map((r, i) => { const a = ideaAward(r.votes), v = !!state.ideaVotes[r.id];
+    return `<li class="crow"><span class="cpos" aria-label="Position ${i + 1}">${i + 1}</span>
+      <span class="cbody"><span>${moveChip(r, i + 1)} ${a ? `<span class="chip aw-${a}">${a}</span>` : ''}</span><b>${esc(r.title)}</b>
+        <span class="small">${r.mine ? 'Your project' : 'Created by ' + esc(r.by)} · ${r.co} co-creator${r.co === 1 ? '' : 's'}</span>${r.blurb ? `<span class="small">${esc(r.blurb)}</span>` : ''}</span>
+      <span class="cside">${r.mine ? `<button class="btn sm ghost" onclick="ideaOpen('${r.id}')">Open</button>` : `<button class="btn sm${v ? '' : ' ghost'}" aria-pressed="${v}" onclick="ideaVote('${r.id}')">${v ? '✓ Voted' : 'Vote'}</button>`}<span class="small"><b>${r.votes}</b> votes</span></span></li>`; }).join('')}</ol>`;
+}
+function ideas() {
+  ideaInit(); setNav('ideas');
+  app.innerHTML = `<section class="ihero"><div><p class="jk">Idea Lab</p><h1>Bring your ideas to life</h1>
+      <p>Got an idea to make your work easier, or a brilliant idea for Afrihost? Start a project, let the AI helper think with you, and invite up to ${IDEA_MAX_CO} colleagues to build it with you.</p>
+      <button class="btn ilight" onclick="ideaNew()">New project</button></div><img src="img/space/astronaut-star.webp" alt=""></section>
+    <div class="igrid"><section><h2 class="h2">My projects</h2>
+      ${state.ideas.length ? `<ul class="ilist">${state.ideas.map(p => `<li><button class="icard" onclick="ideaOpen('${p.id}')"><span class="pstat">${p.charted ? 'On the chart' : 'Private'}</span><span class="pname">${esc(p.title)}</span><span class="small">${p.co.length} of ${IDEA_MAX_CO} co-creators${p.req.length ? ` · ${p.req.length} asking to join` : ''}</span></button></li>`).join('')}</ul>`
+        : '<div class="card"><p class="small" style="margin:0">No projects yet. Start one with "New project".</p></div>'}</section>
+      <section><div class="shead"><h2 class="h2">Idea Lab Chart</h2><span class="small">New positions every Monday</span></div>${chartHTML()}
+      <p class="small" style="margin-top:12px">Awards: Silver at 10 votes, Gold at 25, Platinum at 50, kept forever. One vote per project, and not for your own. The other projects and colleagues here are samples.</p></section></div>`;
+}
+function ideaVote(id) {
+  ideaInit(); const s = IDEA_CHART.find(x => x.id === id); if (!s) return;
+  const before = ideaAward(s.votes + (state.ideaVotes[id] ? 1 : 0));
+  if (state.ideaVotes[id]) delete state.ideaVotes[id]; else state.ideaVotes[id] = true;
+  save(); ideas();
+  const after = ideaAward(s.votes + (state.ideaVotes[id] ? 1 : 0));
+  if (state.ideaVotes[id] && after !== before) burst(innerWidth / 2, 220, ['🏆', '✨', '🎉']);
+}
+function ideaNew() {
+  setNav('ideas'); window.scrollTo(0, 0);
+  app.innerHTML = `<div class="lesson"><button class="back" onclick="go('ideas')">← Idea Lab</button><h1>New project</h1><p class="sub">It stays private until you enter it in the chart.</p>
+    <form class="card" onsubmit="ideaCreate(event)"><label class="small" for="iT">Project title</label><input class="field" id="iT" maxlength="80" required placeholder="e.g. A checklist for slow LTE in the evening">
+      <label class="small" for="iP">The problem</label><textarea class="field" id="iP" rows="4" maxlength="1000" placeholder="Who has it, when it happens and why it matters"></textarea>
+      <p class="small">Never type client details here: no names, account numbers, ID numbers, phone numbers, email or street addresses, card or bank details. Describe situations instead.</p>
+      <div class="nav"><button type="button" class="btn ghost" onclick="go('ideas')">Cancel</button><button class="btn">Create project</button></div></form></div>`;
+  document.getElementById('iT').focus();
+}
+function ideaCreate(e) {
+  e.preventDefault(); ideaInit();
+  const t = document.getElementById('iT').value.trim(); if (!t) return;
+  const p = {id: 'p' + Date.now(), title: t, problem: document.getElementById('iP').value.trim(), plan: '', draft: '', notes: [], co: [], req: [], charted: false, votes: 0};
+  state.ideas.unshift(p); state.xp += 10; save(); ideaOpen(p.id);
+}
+function ideaOpen(id, keep) {
+  const p = ideaGet(id); if (!p) return go('ideas');
+  setNav('ideas'); if (!keep) window.scrollTo(0, 0);
+  const left = AI_LIMIT - (state.aiUsed[dayKey(new Date())] || 0), a = ideaAward(p.votes || 0), full = p.co.length >= IDEA_MAX_CO;
+  app.innerHTML = `<button class="back" onclick="go('ideas')">← Idea Lab</button>
+    <span class="tag">${p.charted ? 'On the chart' : 'Private: only you and your co-creators can see it'}</span><h1 style="margin-top:6px">${esc(p.title)}</h1>
+    <div class="proj"><div>
+      ${SECTIONS.map(([k, l]) => `<div class="card" style="margin-bottom:14px"><label class="h3" for="s-${k}">${l}</label><textarea class="field" id="s-${k}" rows="4" maxlength="4000" onchange="ideaSet('${p.id}','${k}',this.value)">${esc(p[k] || '')}</textarea></div>`).join('')}
+      <div class="card" style="margin-bottom:14px"><h2 class="h3">AI helper</h2>
+        <p class="small">Ask the AI helper for ideas. It reads this project, with client details removed first. Check what it writes before you use it. Requests left today: <b id="aileft">${left}</b>.</p>
+        <div class="aibtns">${AI_TASKS.map((t, i) => `<button class="btn sm ghost" onclick="ideaAI('${p.id}',${i})">${t.b}</button>`).join('')}</div><div id="aiout" role="status"></div></div>
+      <div class="card"><h2 class="h3">Team notes</h2>${p.notes.length ? p.notes.map(n => `<div class="note2"><b>${esc(n.by)}</b>: ${esc(n.t)}</div>`).join('') : '<p class="small">No notes yet.</p>'}
+        <label class="vh" for="nNote">Write a note for your team</label><textarea class="field" id="nNote" rows="2" maxlength="1000" placeholder="Write a note for your team"></textarea><button class="btn sm" onclick="ideaNote('${p.id}')">Post</button></div>
+    </div><aside>
+      <div class="card" style="margin-bottom:14px"><h2 class="h3">Co-creators <span class="small">${p.co.length} of ${IDEA_MAX_CO}</span></h2>
+        <div class="person"><span class="av2">You</span><span>You <span class="small">· creator</span></span></div>
+        ${p.co.map(n => `<div class="person"><span class="av2">${esc(initials(n))}</span><span>${esc(n)}</span></div>`).join('')}
+        ${p.req.length ? `<h3 class="small" style="margin:14px 0 2px;font-weight:700;color:var(--ink)">Asking to join</h3><p class="small" style="margin:0">Only you see these. If you ignore a request, nobody is told.</p>
+          ${p.req.map((n, i) => `<div class="person"><span class="av2">${esc(initials(n))}</span><span style="flex:1">${esc(n)}</span><button class="btn sm" onclick="ideaJoin('${p.id}',${i},1)" ${full ? 'disabled' : ''}>Accept</button><button class="btn sm ghost" onclick="ideaJoin('${p.id}',${i},0)">Ignore</button></div>`).join('')}`
+          : (p.charted ? '' : '<p class="small">Enter the chart so colleagues can ask to join.</p>')}</div>
+      <div class="card"><h2 class="h3">Idea Lab Chart</h2>${p.charted
+        ? `<p><b>${p.votes || 0}</b> votes${a ? ` · <span class="chip aw-${a}">${a}</span>` : ''}</p><p class="small">Everyone can see it, vote for it and ask to join.</p><button class="btn ghost" onclick="ideaChart('${p.id}',0)">Take it off the chart</button>`
+        : `<p class="small">Everyone can then see your project, vote for it and ask to join. You can take it off again.</p><button class="btn" onclick="ideaChart('${p.id}',1)">Enter the chart</button>`}</div>
+    </aside></div>`;
+}
+function ideaSet(id, k, v) { const p = ideaGet(id); if (p) { p[k] = v; save(); } }
+function ideaNote(id) { const p = ideaGet(id), t = document.getElementById('nNote').value.trim(); if (!p || !t) return; p.notes.push({by: 'You', t}); save(); ideaOpen(id, 1); }
+function ideaJoin(id, i, accept) { const p = ideaGet(id); const n = p.req.splice(i, 1)[0]; if (accept && p.co.length < IDEA_MAX_CO) p.co.push(n); save(); ideaOpen(id, 1); }
+function ideaChart(id, on) {
+  const p = ideaGet(id); p.charted = !!on;
+  if (on && !p.seeded) { p.seeded = true; p.req = ['Naledi T.', 'Bongani S.']; p.votes = 4; }
+  save(); ideaOpen(id, 1); if (on) burst(innerWidth / 2, 220, ['💡', '✨', '🚀']);
+}
+function ideaAI(id, i) {
+  const p = ideaGet(id), day = dayKey(new Date()), used = state.aiUsed[day] || 0, out = document.getElementById('aiout');
+  if (used >= AI_LIMIT) { out.innerHTML = `<div class="feedback no">You've used today's ${AI_LIMIT} AI requests. More tomorrow!</div>`; return; }
+  state.aiUsed = {[day]: used + 1}; save(); document.getElementById('aileft').textContent = AI_LIMIT - used - 1;
+  const n = mask([p.problem, p.plan, p.draft].join('\n'))[1], t = AI_TASKS[i];
+  const where = t.to === 'notes' ? 'the team notes' : SECTIONS.find(s => s[0] === t.to)[1].toLowerCase();
+  out.innerHTML = `<div class="feedback info"><b>The AI helper suggests:</b><div class="aiout">${esc(t.f(p.title))}</div>
+    ${n ? `<p class="small">${n} client detail(s) were removed before the AI saw your text.</p>` : ''}<p class="small">Sample answer for the demo. In the live site Claude writes it from your project.</p>
+    <button class="btn sm" onclick="ideaAdd('${id}',${i})">Add it to ${where}</button> <button class="btn sm ghost" onclick="document.getElementById('aiout').innerHTML=''">Discard</button></div>`;
+}
+function ideaAdd(id, i) {
+  const p = ideaGet(id), t = AI_TASKS[i], text = t.f(p.title);
+  if (t.to === 'notes') p.notes.push({by: 'AI helper, added by you', t: text}); else p[t.to] = (p[t.to] ? p[t.to] + '\n\n' : '') + text;
+  save(); ideaOpen(id, 1);
+}
 
 renderXP(); go('home');
 </script>
