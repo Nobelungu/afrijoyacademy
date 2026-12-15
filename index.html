@@ -345,15 +345,16 @@ header .logo .mark{border-radius:50%;background:var(--grad)}
 .xp{background:#d2a054!important;color:#111114}.xp *{color:#111114!important}.xp .xpbar{background:rgba(17,17,20,.2)!important}.xp .xpbar i{background:#111114!important}
 /* Locked path: deep-space panel with a gold lock */
 .pcard.locked{justify-content:flex-start;padding:0;gap:6px}
-.pcard.locked .lock{display:block;box-sizing:border-box;width:100%;height:112px;flex:none;padding:40px;background:var(--galaxy);color:#d2a054;margin-bottom:10px}
+.pcard.locked .lock{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:3/2;flex:none;padding:13% 41%;background:var(--galaxy);color:#d2a054;margin-bottom:10px}
 .pcard.locked>*:not(.lock){padding:0 18px}
-.pcard img{transition:transform .4s}.pcard:hover img{transform:scale(1.04)}
+/* Covers: the whole 3:2 picture, so the astronauts are never cut off */
+.pimg{height:auto;aspect-ratio:3/2;transition:transform .4s}.pcard:hover .pimg{transform:scale(1.03)}
 /* Empty week: the launch pad */
 .wempty{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
 .wempty img{flex:none;width:76px;height:76px;object-fit:contain;animation:wbob 5s ease-in-out infinite}
 .wempty p{margin:0}
 @keyframes wbob{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.wempty img{animation:none}.pcard img{transition:none}}
+@media (prefers-reduced-motion:reduce){.wempty img{animation:none}.pimg{transition:none}}
 /* Team mission */
 #app>section.mission{margin-bottom:0}
 .mission{padding:22px 24px;border-radius:24px;background:var(--card)}
