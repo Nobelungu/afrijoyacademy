@@ -339,6 +339,21 @@ header .logo .mark{border-radius:50%;background:var(--grad)}
 .jk{margin:0 0 6px;color:#d2a054;font:700 13px var(--head);letter-spacing:.18em;text-transform:uppercase}
 #joy .h2{margin:0;color:#fff;font-size:clamp(24px,3vw,32px)}
 #joy .card{color:var(--ink)}
+/* Team mission */
+#app>section.mission{margin-bottom:0}
+.mission{padding:22px 24px;border-radius:24px;background:var(--card)}
+.mission p{margin:8px 0 0}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mhead img{flex:none;width:76px;height:auto;margin:-10px -6px 0 0}
+.mk{margin:0 0 4px!important;color:var(--muted);font-size:13px;font-weight:600}
+.mbar{height:12px;margin-top:14px;overflow:hidden;border-radius:12px;background:var(--line)}
+.mbar span{display:block;height:100%;border-radius:inherit;background:var(--grad);transition:width .6s}
+.mcount{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.mcount span{color:var(--muted)}
+.mdone{font-weight:700}
+.mission.done{background:#e0ba7b;color:#111114}
+.mission.done .mk,.mission.done .small,.mission.done .mcount span{color:#3a2f1c}
+.mission.done .mbar{background:rgba(17,17,20,.15)}.mission.done .mbar span{background:#111114}
 /* Idea Lab */
 .ihero,.ideacard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:30px;border-radius:28px;background:#111114;color:#fff}
 .ihero{margin-bottom:26px}
@@ -1013,7 +1028,31 @@ const IMG = {t1: 'img/tier1.jpg', ei: 'img/ei-at-work.jpg', btj: 'img/back-to-jo
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 let lastXp = state.xp;
 const baseSave = save;
-save = function () { if (state.xp !== lastXp) { state.days[dayKey(new Date())] = true; lastXp = state.xp; } baseSave(); };
+/* Team mission: a sample team whose other members already have some points; everything you do this week adds one. */
+const TEAM = {name: 'Team Alpha', size: 6, base: 13, trophies: 2};
+const TEAM_TARGET = TEAM.size * 3;
+function weekId() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dayKey(d); }
+function missionMine() { return (state.mpts || {})[weekId()] || 0; }
+save = function () {
+  if (state.xp !== lastXp) {
+    const before = TEAM.base + missionMine();
+    if (state.xp > lastXp) { state.mpts = {[weekId()]: missionMine() + 1}; }
+    state.days[dayKey(new Date())] = true; lastXp = state.xp;
+    if (before < TEAM_TARGET && TEAM.base + missionMine() >= TEAM_TARGET) setTimeout(() => burst(innerWidth / 2, 160, ['🏆', '🎉', '✨']), 400);
+  }
+  baseSave();
+};
+function missionHTML() {
+  const mine = missionMine(), prog = Math.min(TEAM_TARGET, TEAM.base + mine), done = prog >= TEAM_TARGET, pct = Math.round(prog / TEAM_TARGET * 100);
+  return `<section class="mission${done ? ' done' : ''}" aria-labelledby="mtitle">
+    <div class="mhead"><div><p class="mk">Team mission · ends Sunday</p><h2 class="h3" id="mtitle">Team effort</h2></div><img src="img/space/${done ? 'astronaut-celebrating' : 'astronaut-waving'}.webp" alt=""></div>
+    <p>Earn ${TEAM_TARGET} points together this week: every lesson, quiz, game, nomination and joke rating counts.</p>
+    <div class="mbar" role="progressbar" aria-label="Team mission progress" aria-valuemin="0" aria-valuemax="${TEAM_TARGET}" aria-valuenow="${prog}"><span style="width:${pct}%"></span></div>
+    <p class="mcount"><b>${prog} of ${TEAM_TARGET}</b>${done ? '' : `<span>${TEAM_TARGET - prog} to go</span>`}</p>
+    ${done ? '<p class="mdone">Mission complete! Your team earned a trophy. Lovely teamwork.</p>' : ''}
+    <p class="small">${mine ? `You added ${mine} this week. Only you see this.` : 'Your first one this week counts too.'}</p>
+    <p class="small">${esc(TEAM.name)} · ${TEAM.size} people · Team trophies: ${TEAM.trophies + (done ? 1 : 0)}. The rest of the team's points are samples.</p></section>`;
+}
 
 function setNav(v) { document.querySelectorAll('.topnav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
 const baseGo = go;
@@ -1098,6 +1137,8 @@ function home() {
     </div>
     <div class="hart" aria-hidden="true"><img src="img/space/hero-astronaut.webp" alt=""></div>
   </section>
+
+  ${missionHTML()}
 
   <section class="today" aria-label="Today">
     <div class="tcard"><div class="thead"><h2 class="h3">How's your weather?</h2><span class="small">Private to you</span></div>
