@@ -1162,7 +1162,7 @@ function home() {
       <li><button class="gcard" onclick="trustStart()"><span class="gi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>Keep the Trust</b><span class="small">Every reply moves Trust and Honesty. Shortcuts cost later.</span></span></button></li>
       <li><button class="gcard" onclick="rapidStart()"><span class="gi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Say it or Don't</b><span class="small">Six seconds per phrase. Build your streak.</span></span></button></li></ul></section>
 
-  <section class="ideacard"><div><p class="jk">Idea Lab</p><h2 class="h2">Bring your ideas to life</h2><p>Start a project, let the AI helper think with you, invite colleagues to build it, and vote for the best ideas on the chart.</p><button class="btn ilight" onclick="go('ideas')">Open Idea Lab</button></div><img src="img/space/astronaut-star.webp" alt=""></section>
+  <section class="ideacard"><div><p class="jk">Idea Lab</p><h2 class="h2">Bring your ideas to life</h2><p>Any idea, big or small, for work or for fun. Start a project, let the AI helper think with you, invite colleagues to build it, and vote for the best ideas on the chart.</p><button class="btn ilight" onclick="go('ideas')">Open Idea Lab</button></div><img src="img/space/astronaut-star.webp" alt=""></section>
 
   <section id="joy"><div class="joyhead"><div><p class="jk">Joy corner</p><h2 class="h2">Bring joy by being joy.</h2></div><img src="img/space/astronaut-waving.webp" alt=""></div>
     <div class="grid2">
@@ -1303,19 +1303,19 @@ const IDEA_MAX_CO = 5, AI_LIMIT = 20;
 const IDEA_AWARDS = [['Platinum', 50], ['Gold', 25], ['Silver', 10]];
 const ideaAward = v => { const a = IDEA_AWARDS.find(x => v >= x[1]); return a ? a[0] : ''; };
 const IDEA_CHART = [
-  {id: 'c1', title: 'One-message outage update', by: 'Lerato N.', votes: 54, last: 2, co: 4, blurb: 'A WhatsApp template with the fault, no guessed repair time and the next update time, all in one message.'},
+  {id: 'c1', title: 'Friday five-a-side league', by: 'Lerato N.', votes: 54, last: 2, co: 4, blurb: 'A friendly lunchtime football league between shifts, with a joy trophy that changes hands every month.'},
   {id: 'c2', title: 'Callback reminder board', by: 'Bongani S.', votes: 31, last: 1, co: 3, blurb: 'A shared board so every promised follow-up has an owner and a time.'},
-  {id: 'c3', title: 'ONT lights picture guide', by: 'Ayesha K.', votes: 27, last: 5, co: 2, blurb: 'A photo of each ONT model with what every light means, for clients and new agents.'},
-  {id: 'c4', title: '60-second reset card', by: 'Ruan P.', votes: 18, last: 3, co: 1, blurb: 'A short breathing card for the minute after a tough call.'},
-  {id: 'c5', title: 'Plain-words billing explainer', by: 'Naledi T.', votes: 9, last: null, co: 2, blurb: 'Pro-rata charges and notice periods explained without jargon, with example invoices.'}
+  {id: 'c3', title: 'Kasi Code Club', by: 'Ayesha K.', votes: 27, last: 5, co: 2, blurb: 'Saturday mornings teaching kids in our communities to build their first website and game.'},
+  {id: 'c4', title: 'AfriJoy family recipe book', by: 'Ruan P.', votes: 18, last: 3, co: 1, blurb: 'Everyone\'s favourite family recipe and the story behind it, printed as a book for the holidays.'},
+  {id: 'c5', title: 'Office mural in space', by: 'Naledi T.', votes: 9, last: null, co: 2, blurb: 'Paint the break-room wall as a galaxy, with every team adding its own planet.'}
 ];
-const SECTIONS = [['problem', 'The problem'], ['plan', 'The plan'], ['draft', 'The draft']];
+const SECTIONS = [['problem', 'The idea'], ['plan', 'The plan'], ['draft', 'The draft']];
 const AI_TASKS = [
-  {b: 'Describe the problem', to: 'problem', f: t => `"${t}" tackles a problem agents meet several times a shift: the same answer is worked out or typed from scratch each time. Calls run longer, and clients can get different answers from different agents. It matters because quick, consistent answers build trust and leave more time for the hard calls.`},
-  {b: 'Suggest a plan', to: 'plan', f: t => `1. Write a first version of "${t}" with your co-creators.\n2. Try it on your own shift for one week.\n3. Count how often you used it and roughly how much time it saved.\n4. Ask two colleagues outside the project to try it and give feedback.\n5. Share the results with your team lead.\nIt works if calls get shorter or follow-ups stop slipping, and the people who tried it want to keep it.`},
-  {b: 'Write a first draft', to: 'draft', f: t => `First draft for "${t}":\n1. Check the network status page and the client's account.\n2. Say plainly what you know, and what you don't know yet.\n3. Offer one useful thing the client can do now.\n4. Agree a specific time for the next update.\n5. Write the ticket note before you move on.`},
-  {b: 'Spot risks', to: 'plan', f: t => `Things to check for "${t}":\n• Privacy: keep client details out of any shared template or board.\n• Extra work: if it adds steps, agents will skip it. Keep it under a minute.\n• Client impact: test the wording on a few real situations before rolling it out.\n• Accuracy: name one owner who keeps it up to date.`},
-  {b: 'Summarise for a lead', to: 'notes', f: t => `For your team lead:\n• Problem: agents rebuild the same answer on many calls.\n• Idea: "${t}".\n• Benefit: shorter calls and more consistent answers.\n• What's needed: one week to try it on a shift.\n• Next step: a 10-minute slot in the team huddle.`}
+  {b: 'Describe the idea', to: 'problem', f: t => `"${t}" is the kind of idea people will want to be part of. It brings colleagues together around something they care about, it's simple to explain, and it gives everyone a reason to smile. It's for anyone who wants to try something new, and it can start small and grow with the people who join.`},
+  {b: 'Suggest a plan', to: 'plan', f: t => `1. Write down in one sentence what "${t}" looks like when it's working.\n2. Ask two or three colleagues to join and share the first tasks.\n3. Take one small step this week: a first sketch, a first meeting or a first test.\n4. Show it to a few people and ask what they love and what they'd change.\n5. Enter the chart when you're ready, so others can vote and join.\nYou'll know it's working when people start asking to be part of it.`},
+  {b: 'Write a first draft', to: 'draft', f: t => `First draft for "${t}":\nThe big idea: one sentence anyone can repeat.\nWho it's for: the people who'll enjoy or use it most.\nHow it works: three simple steps from start to finish.\nWhat makes it special: the one thing nobody else is doing.\nFirst version: the smallest thing you could make or try next week.`},
+  {b: 'Things to watch', to: 'plan', f: t => `Things to watch for "${t}":\n• Time: agree how much time it takes, so it stays fun.\n• Cost: start with what you already have before spending money.\n• Who needs to agree: check early with anyone whose OK you need.\n• Privacy and safety: keep client details out, and think about who might be affected.`},
+  {b: 'Make a pitch', to: 'notes', f: t => `The pitch:\n• The idea: "${t}".\n• Who it's for: everyone who wants to join in.\n• Why it's great: it brings people together and it's easy to start.\n• What's needed: a few co-creators and a little time each week.\n• Next step: try a first small version this month.`}
 ];
 const initials = n => n.split(/\s+/).map(x => x[0] || '').join('').slice(0, 2).toUpperCase();
 function ideaInit() { state.ideas = state.ideas || []; state.ideaVotes = state.ideaVotes || {}; state.aiUsed = state.aiUsed || {}; }
@@ -1343,7 +1343,7 @@ function chartHTML() {
 function ideas() {
   ideaInit(); setNav('ideas');
   app.innerHTML = `<section class="ihero"><div><p class="jk">Idea Lab</p><h1>Bring your ideas to life</h1>
-      <p>Got an idea to make your work easier, or a brilliant idea for Afrihost? Start a project, let the AI helper think with you, and invite up to ${IDEA_MAX_CO} colleagues to build it with you.</p>
+      <p>Any idea, big or small, for work or for fun: a better way of working, a new product, an app, a game, an event, a community project, a story. Start a project, let the AI helper think with you, and invite up to ${IDEA_MAX_CO} colleagues to build it with you.</p>
       <button class="btn ilight" onclick="ideaNew()">New project</button></div><img src="img/space/astronaut-star.webp" alt=""></section>
     <div class="igrid"><section><h2 class="h2">My projects</h2>
       ${state.ideas.length ? `<ul class="ilist">${state.ideas.map(p => `<li><button class="icard" onclick="ideaOpen('${p.id}')"><span class="pstat">${p.charted ? 'On the chart' : 'Private'}</span><span class="pname">${esc(p.title)}</span><span class="small">${p.co.length} of ${IDEA_MAX_CO} co-creators${p.req.length ? ` · ${p.req.length} asking to join` : ''}</span></button></li>`).join('')}</ul>`
@@ -1362,9 +1362,9 @@ function ideaVote(id) {
 function ideaNew() {
   setNav('ideas'); window.scrollTo(0, 0);
   app.innerHTML = `<div class="lesson"><button class="back" onclick="go('ideas')">← Idea Lab</button><h1>New project</h1><p class="sub">It stays private until you enter it in the chart.</p>
-    <form class="card" onsubmit="ideaCreate(event)"><label class="small" for="iT">Project title</label><input class="field" id="iT" maxlength="80" required placeholder="e.g. A checklist for slow LTE in the evening">
-      <label class="small" for="iP">The problem</label><textarea class="field" id="iP" rows="4" maxlength="1000" placeholder="Who has it, when it happens and why it matters"></textarea>
-      <p class="small">Never type client details here: no names, account numbers, ID numbers, phone numbers, email or street addresses, card or bank details. Describe situations instead.</p>
+    <form class="card" onsubmit="ideaCreate(event)"><label class="small" for="iT">Project title</label><input class="field" id="iT" maxlength="80" required placeholder="e.g. A Friday football league, an app idea, a community project">
+      <label class="small" for="iP">The idea</label><textarea class="field" id="iP" rows="4" maxlength="1000" placeholder="What is it, who is it for, and why does it excite you?"></textarea>
+      <p class="small">Dream as big as you like. One rule: keep client details out (no client names, account numbers, ID or phone numbers, email or street addresses, card or bank details).</p>
       <div class="nav"><button type="button" class="btn ghost" onclick="go('ideas')">Cancel</button><button class="btn">Create project</button></div></form></div>`;
   document.getElementById('iT').focus();
 }
@@ -1383,7 +1383,7 @@ function ideaOpen(id, keep) {
     <div class="proj"><div>
       ${SECTIONS.map(([k, l]) => `<div class="card" style="margin-bottom:14px"><label class="h3" for="s-${k}">${l}</label><textarea class="field" id="s-${k}" rows="4" maxlength="4000" onchange="ideaSet('${p.id}','${k}',this.value)">${esc(p[k] || '')}</textarea></div>`).join('')}
       <div class="card" style="margin-bottom:14px"><h2 class="h3">AI helper</h2>
-        <p class="small">Ask the AI helper for ideas. It reads this project, with client details removed first. Check what it writes before you use it. Requests left today: <b id="aileft">${left}</b>.</p>
+        <p class="small">Ask the AI helper to think with you about anything in this project. Client details are removed first. Check what it writes before you use it. Requests left today: <b id="aileft">${left}</b>.</p>
         <div class="aibtns">${AI_TASKS.map((t, i) => `<button class="btn sm ghost" onclick="ideaAI('${p.id}',${i})">${t.b}</button>`).join('')}</div><div id="aiout" role="status"></div></div>
       <div class="card"><h2 class="h3">Team notes</h2>${p.notes.length ? p.notes.map(n => `<div class="note2"><b>${esc(n.by)}</b>: ${esc(n.t)}</div>`).join('') : '<p class="small">No notes yet.</p>'}
         <label class="vh" for="nNote">Write a note for your team</label><textarea class="field" id="nNote" rows="2" maxlength="1000" placeholder="Write a note for your team"></textarea><button class="btn sm" onclick="ideaNote('${p.id}')">Post</button></div>
